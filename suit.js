@@ -21,9 +21,31 @@
         ['l', 250, 412, 'שני כפתורים', 'רק העליון נסגר'],
         ['r', 318, 458, 'כיסי צד', 'עם דש ישר']],
       turn: [[107, 192, 255, 'חזית', 'פסים דקים על אפור, ודש מחודד.'], [66, 250, 400, 'צד', 'הקו יורד ישר, מהכתף ועד הנעל.'], [48, 243, 440, 'גב', 'תפר אחד במרכז, ושסע בכל צד.']]
+    },
+    /* חליפות בלי סיבוב: תמונה אחת מקדימה, מתוך STILLS */
+    'black-vest': {
+      name: 'שחורה עם וסט', lines: ['שחורה', 'עם וסט'], rest: 200,
+      notes: [['r', 321, 283, 'מטפחת כיס', '[כלולה או לא: חסר]'], ['r', 300, 520, 'שלושה חלקים', 'ז׳קט, וסט ומכנסיים'], ['l', 172, 310, 'הבד', '[הרכב חסר]'], ['l', 252, 407, 'הווסט', 'באותו בד, חמישה כפתורים']]
+    },
+    'brown': {
+      name: 'חום כהה', lines: ['חום', 'כהה'], rest: 201,
+      notes: [['l', 176, 238, 'דש מחודד', 'פתוח עד הכפתור העליון'], ['r', 321, 283, 'מטפחת כיס', '[כלולה או לא: חסר]'], ['l', 150, 326, 'הבד', '[הרכב חסר]'], ['l', 257, 416, 'שני כפתורים', 'רק העליון נסגר']]
+    },
+    'blue': {
+      name: 'כחול אפור', lines: ['כחול', 'אפור'], rest: 202,
+      notes: [['l', 176, 238, 'דש מחודד', 'פתוח עד הכפתור העליון'], ['r', 321, 283, 'מטפחת כיס', '[כלולה או לא: חסר]'], ['l', 150, 326, 'הבד', '[הרכב חסר]'], ['l', 257, 416, 'שני כפתורים', 'רק העליון נסגר']]
+    },
+    'sky': {
+      name: 'תכלת עם וסט', lines: ['תכלת', 'עם וסט'], rest: 203,
+      notes: [['r', 321, 283, 'מטפחת כיס', '[כלולה או לא: חסר]'], ['r', 300, 520, 'שלושה חלקים', 'ז׳קט, וסט ומכנסיים'], ['l', 172, 310, 'הבד', '[הרכב חסר]'], ['l', 252, 407, 'הווסט', 'באותו בד, חמישה כפתורים']]
+    },
+    'beige': {
+      name: 'חליפה בז׳', lines: ['חליפה', 'בז׳'], rest: 204,
+      notes: [['l', 176, 238, 'דש מחודד', 'פתוח עד הכפתור העליון'], ['r', 321, 283, 'מטפחת כיס', '[כלולה או לא: חסר]'], ['l', 150, 326, 'הבד', '[הרכב חסר]'], ['l', 257, 416, 'שני כפתורים', 'רק העליון נסגר']]
     }
   };
-  var KEYS = ['black', 'grey'];
+  var STILLS = { 200: 'black-vest', 201: 'brown', 202: 'blue', 203: 'sky', 204: 'beige' };
+  var KEYS = ['black', 'black-vest', 'brown', 'blue', 'grey', 'sky', 'beige'];
   var key = new URLSearchParams(location.search).get('suit');
   if (!SUITS[key]) key = 'black';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,15 +60,16 @@
 
   /* פריימים: קודם המנוחה, אחר כך השאר ברקע */
   var frames = {};
+  function src(n) { return STILLS[n] ? 'suits/' + STILLS[n] + '.webp' : 'turn/' + ('00' + n).slice(-3) + '.webp'; }
   function get(n) {
-    if (!frames[n]) { var i = new Image(); i.src = 'turn/' + ('00' + n).slice(-3) + '.webp'; frames[n] = { img: i, ok: false }; frames[n].p = i.decode().then(function () { frames[n].ok = true; }, function () {}); }
+    if (!frames[n]) { var i = new Image(); i.src = src(n); frames[n] = { img: i, ok: false }; frames[n].p = i.decode().then(function () { frames[n].ok = true; }, function () {}); }
     return frames[n].p;
   }
   function paint(canvas, n) {
     var best = -1;
-    for (var k in frames) if (frames[k].ok && (best < 0 || Math.abs(k - n) < Math.abs(best - n))) best = +k;
+    for (var k in frames) if (frames[k].ok && (n < 200 ? k < 200 : +k === n) && (best < 0 || Math.abs(k - n) < Math.abs(best - n))) best = +k;
     if (best < 0 || canvas._n === best) return;
-    canvas._n = best; var c = canvas.getContext('2d'); c.clearRect(0, 0, 420, 1080); c.drawImage(frames[best].img, 0, 0);
+    canvas._n = best; var c = canvas.getContext('2d'); c.clearRect(0, 0, canvas.width, canvas.height); c.drawImage(frames[best].img, 0, 0, canvas.width, canvas.height);
   }
 
   var look = $('.look'), lookC = $('.look canvas'), notes = $('.notes');
@@ -61,11 +84,12 @@
     lookC.setAttribute('aria-label', 'דוגמן לובש ' + s.name + ' של SUTIER');
     $$('.suits button').forEach(function (b, i) { b.setAttribute('aria-pressed', KEYS[i] === key); });
     notes.innerHTML = s.notes.map(function (n, i) { return '<li class="' + n[0] + '"><i class="num" aria-hidden="true" style="font-style:normal">' + (i + 1) + '</i><b>' + n[3] + '</b><span>' + n[4] + '</span></li>'; }).join('');
-    cards.innerHTML = s.turn.map(function (t) { return '<li><b>' + t[3] + '</b><span>' + t[4] + '</span></li>'; }).join('');
-    var o = KEYS[1 - KEYS.indexOf(key)];
+    round.hidden = !s.turn;
+    cards.innerHTML = (s.turn || []).map(function (t) { return '<li><b>' + t[3] + '</b><span>' + t[4] + '</span></li>'; }).join('');
+    var o = KEYS[(KEYS.indexOf(key) + 1) % KEYS.length];
     $('.other').href = 'suit.html?suit=' + o;
     $('.other b').textContent = SUITS[o].name;
-    $('.other img').src = 'turn/' + ('00' + SUITS[o].rest).slice(-3) + '.webp';
+    $('.other img').src = src(SUITS[o].rest);
     place(); active = -1; scroll();
   }
 
@@ -88,6 +112,18 @@
     function land() { key = next; head = to; paint(lookC, head); fill(); requestAnimationFrame(function () { look.classList.add('ready'); }); spinning = false; }
     if (calm) { get(to).then(land); return; }
     spinning = true;
+    if (!SUITS[next].turn || !SUITS[key].turn) {   /* אותה עמידה בדיוק, אז רק הבד מתחלף */
+      var from = frames[Math.round(head)].img, W = lookC.width, H = lookC.height, c = lookC.getContext('2d');
+      get(to).then(function () {
+        var t0 = performance.now();
+        requestAnimationFrame(function mix(now) {
+          var q = Math.max(0, Math.min(1, (now - t0) / 420));
+          c.globalAlpha = 1; c.clearRect(0, 0, W, H); c.globalAlpha = 1 - q * q; c.drawImage(from, 0, 0, W, H); c.globalAlpha = 1 - (1 - q) * (1 - q); c.drawImage(frames[to].img, 0, 0, W, H); c.globalAlpha = 1;
+          if (q < 1) requestAnimationFrame(mix); else { lookC._n = -1; land(); if (SUITS[key].turn) Promise.all(all()).then(scroll); }
+        });
+      });
+      return;
+    }
     Promise.all(all()).then(function () {
       var last = performance.now();
       requestAnimationFrame(function tick(now) {
@@ -98,6 +134,7 @@
       });
     });
   }
+  $('.suits').innerHTML = KEYS.map(function (k, i) { return '<button type="button" aria-label="' + SUITS[k].name + '" title="' + SUITS[k].name + '" style="background-position:' + (4 - i * 36) + 'px 4px;background-origin:border-box"></button>'; }).join('');
   $$('.suits button').forEach(function (b, i) { b.onclick = function () { wear(KEYS[i]); }; });
   function all() { var a = [get(107)]; for (var i = 0; i < 107; i += step) a.push(get(i)); return a; }
 
@@ -105,7 +142,8 @@
   var active = -1, queued = false, line = $('.leader line'), dot = $('.leader rect');
   function scroll() {
     queued = false;
-    var s = SUITS[key], span = round.offsetHeight - pin.offsetHeight;
+    var s = SUITS[key]; if (!s.turn) return;
+    var span = round.offsetHeight - pin.offsetHeight;
     var t = calm ? 0 : Math.max(0, Math.min(1, (pin.offsetTop) / Math.max(1, span)));
     var hold = function (a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); };
     /* עצירה בכל צד, סיבוב ביניהן */
@@ -144,9 +182,9 @@
 
   fill();
   get(head).then(function () {
-    paint(lookC, head); paint(roundC, head);
+    paint(lookC, head); if (SUITS[key].turn) paint(roundC, head);
     setTimeout(function () { place(); look.classList.add('ready'); }, calm ? 0 : 1050);
-    all(); frames[107] && Promise.all(all()).then(scroll);
+    if (SUITS[key].turn) Promise.all(all()).then(scroll);
   });
   if (document.fonts) document.fonts.ready.then(function () { place(); scroll(); });
 })();

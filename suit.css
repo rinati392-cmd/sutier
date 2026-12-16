@@ -23,6 +23,12 @@
 .ready .notes li:nth-child(2){transition-delay:.12s}.ready .notes li:nth-child(2)::before{transition-delay:.12s}.ready .notes li:nth-child(3)::before{transition-delay:.22s}.ready .notes li:nth-child(4)::before{transition-delay:.32s}
 .product .suits{inset-block-end:calc(22*var(--p));inset-inline:auto var(--edge);transition:none}
 
+/* דוגמיות מהבד עצמו. הסדר: כמו KEYS ב-suit.js */
+.product .suits{gap:4px}
+.product .suits button{width:44px;min-height:44px;background:url(suits/swatches.webp) content-box;background-size:calc(7*36px) 36px;padding:4px;position:relative}
+.product .suits button::after{inset:0;height:auto;background:none;border:2px solid var(--ink);transform:none;opacity:0;transition:opacity .2s}
+.product .suits button:not([aria-pressed=true]):hover::after{opacity:.4}.product .suits [aria-pressed=true]::after{opacity:1}
+
 /* פס הקנייה, עם סרט המידה מהפתיחה */
 .buy{position:fixed;z-index:15;inset:auto 0 0;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 var(--edge);background:var(--studio);outline:0}
 .buy::before{content:"";position:absolute;inset:auto 0 100%;height:14px;pointer-events:none;background:
@@ -83,7 +89,7 @@
   .look::before{content:"";display:block;height:calc(100svh - var(--bar))}
   .look .figure{left:calc(50% - 139*var(--p));top:calc(150*var(--p));width:calc(270*var(--p));height:calc(100svh - var(--bar) - 150*var(--p));overflow:hidden}
   .product .suits{inset-block:auto;inset-inline:auto var(--edge);top:calc(100svh - var(--bar) - 64px);flex-direction:column;gap:0}
-  .product .suits button{min-height:44px;text-align:left}.product .suits{top:calc(100svh - var(--bar) - 108px)}.suits button::after{bottom:8px}
+  .product .suits{top:calc(100svh - var(--bar) - 326px)}
   /* בטלפון: מספרים על החליפה, והפירוט ברשימה מתחת */
   .notes{background:var(--studio);padding:18px var(--edge) 30px}
   .notes li,.notes .r,.notes .l{position:static;width:auto;transform:none;display:grid;grid-template-columns:38px 1fr;padding:18px 0;border-bottom:1px solid #10101033;opacity:1;text-align:right}
