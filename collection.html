@@ -5,27 +5,31 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הקולקציה | SUTIER</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="header">
   <div class="bar-links">
     <a href="index.html">דף הבית</a>
-    <a href="suit.html">החליפות</a>
+    <a href="collection.html" aria-current="page">קולקציה</a>
     <a href="size-guide.html">מדריך מידות</a>
   </div>
   <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
   <a class="cart-link" href="cart.html">סל (<span class="cart-count">0</span>)</a>
 </header>
-<main class="soon">
+<main class="range">
   <h1>הקולקציה</h1>
-  <script>
-  /* זמני, עד שיהיה עמוד מוצר: מראה איזו חליפה נבחרה */
-  var name = { black: 'החליפה השחורה', grey: 'חליפת הפסים האפורה' }[new URLSearchParams(location.search).get('suit')];
-  if (name) document.querySelector('h1').textContent = name;
-  </script>
-  <p>העמוד הזה עוד בבנייה.</p>
-  <a class="cta" href="index.html">חזרה לדף הבית</a>
+  <!-- קטגוריה חדשה = ul נוסף באותו מבנה -->
+  <ul aria-label="חליפות לגבר">
+    <li class="cat"><h2>חליפות לגבר</h2><span>שבע חליפות</span></li>
+    <li><a href="suit.html?suit=black"><span class="shot"><img src="turn/000.webp" width="420" height="1080" alt="הדוגמן לובש חליפה שחורה" loading="lazy"></span><b>חליפה שחורה</b><span>[מחיר חסר]</span></a></li>
+    <li><a href="suit.html?suit=black-vest"><span class="shot"><img src="suits/black-vest.webp" width="630" height="1620" alt="הדוגמן לובש חליפה שחורה עם וסט" loading="lazy"></span><b>שחורה עם וסט</b><span>[מחיר חסר]</span></a></li>
+    <li><a href="suit.html?suit=brown"><span class="shot"><img src="suits/brown.webp" width="630" height="1620" alt="הדוגמן לובש חליפה חום כהה" loading="lazy"></span><b>חום כהה</b><span>[מחיר חסר]</span></a></li>
+    <li><a href="suit.html?suit=blue"><span class="shot"><img src="suits/blue.webp" width="630" height="1620" alt="הדוגמן לובש חליפה כחול אפור" loading="lazy"></span><b>כחול אפור</b><span>[מחיר חסר]</span></a></li>
+    <li><a href="suit.html?suit=grey"><span class="shot"><img src="turn/107.webp" width="420" height="1080" alt="הדוגמן לובש חליפה אפור פסים" loading="lazy"></span><b>אפור פסים</b><span>[מחיר חסר]</span></a></li>
+    <li><a href="suit.html?suit=sky"><span class="shot"><img src="suits/sky.webp" width="630" height="1620" alt="הדוגמן לובש חליפה תכלת עם וסט" loading="lazy"></span><b>תכלת עם וסט</b><span>[מחיר חסר]</span></a></li>
+    <li><a href="suit.html?suit=beige"><span class="shot"><img src="suits/beige.webp" width="630" height="1620" alt="הדוגמן לובש חליפה בז׳" loading="lazy"></span><b>בז׳</b><span>[מחיר חסר]</span></a></li>
+  </ul>
 </main>
 <script>
 try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
