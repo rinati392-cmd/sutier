@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SUTIER | חליפות גברים מחויטות</title>
+<meta name="description" content="SUTIER, חליפות גברים מחויטות. בוחרים חליפה ורואים אותה מכל צד.">
+<meta name="theme-color" content="#ededed">
+<link rel="stylesheet" href="style.css">
+<script>
+/* מסך הפתיחה מוצג בכל טעינה. מי שהפעיל "הפחתת תנועה" במחשב מקבל גרסה רגועה; index.html?intro מציג את המלאה */
+document.documentElement.className =
+  matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]intro\b/.test(location.search) ? 'intro calm' : 'intro';
+</script>
+
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">תפריט</button>
+</header>
+
+<nav class="menu" id="menu" aria-label="תפריט ראשי" inert>
+  <ul>
+    <li><a href="index.html" aria-current="page">דף הבית</a></li>
+    <li><a href="collection.html">הקולקציה</a></li>
+  </ul>
+</nav>
+
+<main class="hero">
+  <h1 class="visually-hidden">SUTIER, חליפות גברים מחויטות</h1>
+
+  <div class="stage" aria-hidden="true">
+    <div class="scene">
+    <!-- הלוגו מאחור, מפוצל סביב הדוגמן -->
+    <div class="word word-sut">
+      <svg viewBox="0 -2 367 88.5" fill="currentColor" fill-rule="evenodd">
+        <path d="M115.5 24.5H90V18.5H26V32H77C109 32 116 36.5 116 57.5C116 83 109 86.5 63 86.5H53C8 86.5 0 83.5 0 59.5H25.5V66H90V52H39C7 52 0 47.5 0 27C0 2 7 -2 53 -2H63C107 -2 115.5 1.5 115.5 24.5Z"/>
+        <path transform="translate(129 0)" d="M0 0H25.5V65.5H89V0H114.5V47C114.5 84 111 86.5 61 86.5H53.5C3.5 86.5 0 84 0 47Z"/>
+        <path transform="translate(255 0)" d="M0 0H112V21.5H68.75V84.5H43.25V21.5H0Z"/>
+      </svg>
+    </div>
+    <div class="word word-ier">
+      <svg viewBox="379 -2 279.5 88.5" fill="currentColor" fill-rule="evenodd">
+        <path transform="translate(379 0)" d="M0 0H25.5V84.5H0Z"/>
+        <path transform="translate(418 0)" d="M0 0H109V21H25.5V32.75H107V51.75H25.5V63.5H109V84.5H0Z"/>
+        <path transform="translate(540.5 0)" d="M0 0H77C107 0 114 4.5 114 28.5C114 46.5 110 53.5 94 56L118 84.5H85L64 57.5H25.5V84.5H0Z M25.5 21V37H88V21Z"/>
+      </svg>
+    </div>
+    <img class="man" src="images/man.webp" width="530" height="1506" alt="">
+    <!-- אותו דוגמן, בפריימים של הסיבוב. turn.js מצייר -->
+    <canvas class="turn" width="420" height="1080"></canvas>
+    </div>
+    <!-- התמונות שמתחלפות בחלון בזמן הטעינה -->
+    <div class="shots">
+      <img src="images/intro-1.jpg" alt="">
+      <img src="images/intro-2.jpg" alt="">
+      <img src="images/intro-3.jpg" alt="">
+      <img src="images/intro-4.jpg" alt="">
+    </div>
+  </div>
+
+  <button class="man-hit" type="button" aria-label="הדוגמן. לחיצה מסובבת אותו ומחליפה חליפה"></button>
+
+  <div class="suits" role="group" aria-label="בחירת חליפה">
+    <button type="button" aria-pressed="true">שחורה</button>
+    <button type="button" aria-pressed="false">אפור פסים</button>
+  </div>
+
+  <a class="cta" href="suit.html?suit=black">אני רוצה את החליפה הזאת</a>
+</main>
+
+<div class="loader" lang="en" dir="ltr" role="status" aria-label="You’re made to leave a mark. Loading">
+  <div class="words ghost" aria-hidden="true">
+    <div class="half half-top"><p>You’re</p><p><em>made</em> to</p></div>
+    <div class="half half-bottom"><p>leave</p><p><em>a</em> mark.</p></div>
+  </div>
+  <div class="words ink" aria-hidden="true">
+    <div class="half half-top"><p>You’re</p><p><em>made</em> to</p></div>
+    <div class="half half-bottom"><p>leave</p><p><em>a</em> mark.</p></div>
+  </div>
+  <div class="tape" aria-hidden="true">
+    <div class="tape-ticks"></div>
+    <div class="tape-ticks tape-fill"></div>
+    <span class="tape-value">0</span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="turn.js"></script>
+</body>
+</html>

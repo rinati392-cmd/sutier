@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקולקציה | SUTIER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="soon">
+  <h1>הקולקציה</h1>
+  <script>
+  /* זמני, עד שיהיה עמוד מוצר: מראה איזו חליפה נבחרה */
+  var name = { black: 'החליפה השחורה', grey: 'חליפת הפסים האפורה' }[new URLSearchParams(location.search).get('suit')];
+  if (name) document.querySelector('h1').textContent = name;
+  </script>
+  <p>העמוד הזה עוד בבנייה.</p>
+  <a class="cta" href="index.html">חזרה לדף הבית</a>
+</main>
+</body>
+</html>

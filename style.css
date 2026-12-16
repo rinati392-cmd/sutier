@@ -1,0 +1,151 @@
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2")}
+@font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(fonts/google-sans-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(fonts/google-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2011-206F,U+2122}
+:root{
+  --studio:#fafafa;   /* רקע */
+  --wall:#ededed;     /* קיר הסטודיו בהירו */
+  --ink:#101010;      /* צבע הלוגו */
+  --thread:#a9adad;   /* קווי הסרט */
+  --shirt:#ffffff;
+  --edge:clamp(20px,2.4vw,40px);
+  --open:cubic-bezier(.76,0,.24,1);
+  --pull:cubic-bezier(.6,0,.1,1);
+  --settle:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--studio)}
+body{font-family:"Google Sans",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* כותרת עליונה */
+.header{position:fixed;inset-block-start:0;inset-inline:0;z-index:30;padding:var(--edge);pointer-events:none;transition:opacity .6s .5s}
+.menu-button{pointer-events:auto;min-height:48px;padding:0 26px;background:var(--shirt);font-size:17px;transition:background-color .25s,color .25s}
+.menu-button:hover{background:var(--ink);color:var(--shirt)}
+
+/* תפריט */
+.menu{position:fixed;inset:0 0 auto;z-index:20;min-height:min(72svh,560px);padding:calc(var(--edge) + 96px) var(--edge) var(--edge);background:var(--studio);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--open),visibility 0s .7s}
+.menu.is-open{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--open)}
+.menu ul{list-style:none}
+.menu a{display:inline-block;font-weight:500;letter-spacing:-.03em;font-size:clamp(44px,7.5vw,108px);line-height:1.2;text-decoration:none}
+.menu a:hover,.menu a[aria-current]{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em}
+
+/* הירו: כל המידות נגזרות מ-u, כדי שהדוגמן והאותיות יישארו צמודים בכל מסך */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--wall);
+  --u:min(1vw,1.777svh);
+  --k:.1265;         /* גודל האותיות */
+  --gap:9.2;        /* המרווח בין T ל-I */
+  --man:15.1;       /* רוחב תמונת הדוגמן */
+  --man-x:2.75;      /* הזזת הדוגמן מהמרכז */
+  --man-bottom:27.4;
+  --word-y:1;
+}
+.stage{position:absolute;inset:0;background:var(--wall);overflow:hidden;direction:ltr}
+.word{position:absolute;top:calc(50% + (var(--word-y) - 44.25*var(--k))*var(--u));height:calc(88.5*var(--k)*var(--u));overflow:hidden}
+.word svg{display:block;height:100%;transition:transform 1.3s .3s var(--settle)}
+.word-sut{left:calc(50% - (646.5*var(--k) + var(--gap))/2*var(--u));width:calc(367*var(--k)*var(--u))}
+.word-sut svg{width:100%}
+.word-ier{right:calc(50% - (646.5*var(--k) + var(--gap))/2*var(--u));width:calc((279.5*var(--k) + var(--gap)*.8)*var(--u))}
+.word-ier svg{width:calc(279.5*var(--k)*var(--u));margin-left:auto}
+.man{position:absolute;left:calc(50% + (var(--man-x) - var(--man)/2)*var(--u));top:calc(50% + (var(--man-bottom) - var(--man)*2.8415)*var(--u));width:calc(var(--man)*var(--u));height:auto}
+/* הסיבוב: הקנבס יושב בדיוק על הדוגמן */
+.turn{position:absolute;width:calc(var(--man)*1.1270*var(--u));height:auto;visibility:hidden;
+  left:calc(50% + (var(--man-x) - var(--man)/2 + var(--man)*-0.1497)*var(--u));
+  top:calc(50% + (var(--man-bottom) - var(--man)*2.8415 + var(--man)*-0.0566)*var(--u))}
+.has-turned .turn{visibility:visible}
+.has-turned .man{visibility:hidden}
+.man-hit{position:absolute;z-index:1;left:calc(50% + (var(--man-x) - var(--man)/2)*var(--u));top:calc(50% + (var(--man-bottom) - var(--man)*2.8415)*var(--u));width:calc(var(--man)*var(--u));height:calc(var(--man)*2.8415*var(--u))}
+.suits{position:absolute;z-index:2;inset-block-end:var(--edge);inset-inline-end:var(--edge);display:flex;gap:26px;transition:opacity .6s 1s}
+.suits button{position:relative;min-height:54px;font-size:18px;white-space:nowrap}
+.suits button::after{content:"";position:absolute;inset:auto 0 12px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--settle)}
+.suits button:hover::after,.suits [aria-pressed=true]::after{transform:none}
+.shots{display:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--ink);color:var(--shirt);font-size:18px;text-decoration:none;transition:opacity .6s 1s,background-color .25s,color .25s}
+.cta:hover{background:var(--shirt);color:var(--ink)}
+.hero .cta{position:absolute;z-index:2;inset-block-end:var(--edge);inset-inline-start:var(--edge)}
+
+/* מסך הפתיחה. script.js מזין: p = התקדמות, w = גודל החלון ביחס למסך */
+.loader{display:none}
+.scene{position:absolute;inset:0}
+.intro{--p:0;--w:0}
+.intro body{overflow:hidden}
+.intro .loader{display:block;position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.intro .hero{background:var(--studio)}
+.intro .stage{transform:scale(var(--w));will-change:transform}
+.intro .scene{transform-origin:51% 31%;transform:scale(3)}
+.intro:not(.open) :is(.header,.cta,.suits,.man-hit){opacity:0;visibility:hidden}
+.intro:not(.open) .word-sut svg{transform:translateX(101%)}
+.intro:not(.open) .word-ier svg{transform:translateX(-135%)}
+.intro .shots{display:block}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;will-change:transform}
+.shots img.is-on{visibility:visible}
+
+/* ב-100: החלון מתפוצץ למסך מלא, המצלמה נסוגה מהפנים לגוף מלא, והאותיות נשלפות */
+.intro.open .stage{transform:none;transition:transform 1s var(--open)}
+.intro.open .scene{transform:none;transition:transform 1.5s .1s var(--pull)}
+.intro.open .word svg{transition:transform 1.3s .75s var(--settle)}
+.intro.open .half-top{transform:translateY(-75svh)}
+.intro.open .half-bottom{transform:translateY(75svh)}
+.intro.open .half{transition:transform .95s var(--open)}
+
+.words{position:absolute;inset:0;font-family:"Newsreader",Georgia,serif;font-weight:400;font-optical-sizing:auto;font-size:min(10.6vw,18.5svh);line-height:.98;letter-spacing:-.045em;text-transform:uppercase;text-align:center;white-space:nowrap}
+.half{position:absolute;inset-inline:0;--push:calc(var(--w)*50svh + var(--w)*9svh)}
+.half-top{bottom:50%;transform:translateY(calc(var(--push)*-1))}
+.half-bottom{top:50%;margin-top:.07em;transform:translateY(var(--push))}
+@media (orientation:landscape){.half p{display:inline-block}.half p+p{margin-inline-start:.22em}}
+.words em{font-style:italic;text-transform:none;letter-spacing:-.035em}
+.ghost{opacity:.13}
+.ghost p{animation:arrive .7s var(--settle) both}
+.ghost .half-top p:nth-child(2){animation-delay:.12s}
+.ghost .half-bottom p:nth-child(1){animation-delay:.24s}
+.ghost .half-bottom p:nth-child(2){animation-delay:.36s}
+@keyframes arrive{from{opacity:0;transform:translateY(.35em)}}
+/* הדיו "מלביש" את האותיות משמאל לימין, בקו אחד עם סרט המידה */
+.ink{clip-path:inset(0 calc(100% - var(--edge) - var(--p)*(100% - 2*var(--edge))) 0 0)}
+.intro.open .ink{clip-path:none}
+
+/* הפחתת תנועה: בלי זום, דחיפה והתפוצצות */
+.calm .half{transition:none!important}
+.calm .stage,.calm .scene{transition:none!important}
+.calm .scene{transform:none}
+.calm.open .loader{opacity:0;transition:opacity .4s!important}
+.calm.open .half-top{transform:translateY(calc(var(--push)*-1))}
+.calm.open .half-bottom{transform:translateY(var(--push))}
+
+/* סרט מידה במקום פס טעינה */
+.tape{position:absolute;inset-inline:var(--edge);inset-block-end:var(--edge);height:46px;transition:opacity .35s}
+.tape-ticks{position:absolute;inset:auto 0 0;height:16px;color:var(--thread);
+  background:
+    repeating-linear-gradient(to right,currentColor 0 1.5px,transparent 1.5px 10%) left bottom/calc(100% - 1.5px) 16px no-repeat,
+    linear-gradient(currentColor,currentColor) right bottom/1.5px 16px no-repeat,
+    repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px 2%) left bottom/100% 8px no-repeat}
+.tape-fill{color:var(--ink);clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+.tape-value{position:absolute;inset-block-start:0;left:calc(var(--p)*100%);transform:translateX(calc(var(--p)*-100%));font-family:"Newsreader",Georgia,serif;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.open .tape{opacity:0}
+
+@media (orientation:portrait){
+  .hero{--u:min(1vw,.6svh);--k:.1045;--gap:25.5;--man:33;--man-x:2.35;--man-bottom:47;--word-y:-10.8}
+  .words{font-size:min(21vw,11svh)}
+  .half{margin-block:0 0;translate:0 -1.6svh}
+  .intro .stage{translate:0 -1.6svh}
+  .intro.open .stage{translate:none;transition:transform 1s var(--open),translate 1s var(--open)}
+  .tape-value{font-size:18px;inset-block-start:6px}
+  .suits{inset-block:calc(var(--edge) - 2px) auto;gap:18px}
+  .suits button{min-height:52px;font-size:17px}
+  .hero .cta{inset-inline:var(--edge);margin-inline:auto;max-width:360px;font-size:17px;padding:0 20px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .words{font-size:min(10.6vw,17svh)}
+  .words .half{margin-top:-2.5svh}
+  .intro:not(.open) .stage{margin-top:-2.5svh}
+  .tape-value{font-size:14px;inset-block-start:12px}
+}
+@media (prefers-reduced-motion:reduce){.calm *,html:not(.intro) *{transition:none!important;animation:none!important}}
+
+/* עמוד הקולקציה הזמני */
+.soon{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;padding:var(--edge)}
+.soon h1{font-weight:500;letter-spacing:-.03em;font-size:clamp(44px,7.5vw,108px);line-height:1.1}
+.soon p{font-size:19px;line-height:1.6;max-width:34em}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חליפה שחורה | SUTIER</title>
+<meta name="description" content="חליפה של SUTIER מכל צד: פרטים, מידה והוספה לסל.">
+<meta name="theme-color" content="#ededed">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="suit.css">
+</head>
+<body class="product">
+<a class="skip" href="#buy">דלגו לבחירת מידה</a>
+
+<header class="header">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">תפריט</button>
+</header>
+<!-- מתהפך לבד ללבן על רקע כהה -->
+<div class="marks">
+  <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
+  <a class="cart-link" href="cart.html">סל (<span class="cart-count">0</span>)</a>
+</div>
+
+<nav class="menu" id="menu" aria-label="תפריט ראשי" inert>
+  <ul>
+    <li><a href="index.html">דף הבית</a></li>
+    <li><a href="size-guide.html">מדריך מידות</a></li>
+    <li><a href="cart.html">הסל</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- 1. החליפה: הקווים מסבירים כל פרט -->
+  <section class="look" aria-labelledby="name">
+    <h1 id="name"><span>חליפה</span> <span>שחורה</span></h1>
+    <div class="figure"><canvas width="420" height="1080" role="img"></canvas></div>
+    <ol class="notes"></ol>
+    <div class="suits" role="group" aria-label="בחירת חליפה">
+      <button type="button" aria-pressed="true">שחורה</button>
+      <button type="button" aria-pressed="false">אפור פסים</button>
+    </div>
+  </section>
+
+  <!-- 2. מכל צד: הגלילה מסובבת אותו -->
+  <section class="round" aria-labelledby="round-title">
+    <div class="pin">
+      <h2 id="round-title"><span>מכל</span><span>צד</span></h2>
+      <div class="figure"><canvas width="420" height="1080" aria-hidden="true"></canvas></div>
+      <svg class="leader" aria-hidden="true"><line/><rect width="9" height="9"/></svg>
+      <ol class="cards"></ol>
+    </div>
+  </section>
+
+  <!-- 3. לפני שקונים -->
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">לפני שקונים</h2>
+    <dl>
+      <div><dt>בד</dt><dd>[הרכב הבד והמשקל חסרים]</dd></div>
+      <div><dt>אספקה</dt><dd>[זמן ועלות משלוח חסרים]</dd></div>
+      <div><dt>החזרה והחלפה</dt><dd>[תנאים חסרים]</dd></div>
+      <div><dt>טיפול</dt><dd>[הוראות ניקוי חסרות]</dd></div>
+      <div><dt>מידה</dt><dd><a href="size-guide.html">איך מודדים בבית</a></dd></div>
+    </dl>
+  </section>
+
+  <!-- 4. החליפה השנייה -->
+  <a class="other" href="suit.html?suit=grey">
+    <span class="other-text"><span>ויש גם</span><b>אפור פסים</b></span>
+    <img src="turn/107.webp" width="420" height="1080" alt="">
+  </a>
+</main>
+
+<footer class="foot"><span>SUTIER</span><span>אתר הדגמה. המידות לדוגמה, ואי אפשר עדיין לקנות.</span></footer>
+
+<!-- פס הקנייה: תמיד גלוי -->
+<section class="buy" id="buy" aria-label="קנייה" tabindex="-1">
+  <div class="buy-info"><b>[מחיר חסר]</b><span class="buy-name">חליפה שחורה</span></div>
+  <div class="sizes">
+    <span class="sizes-label" id="size-label">מידה</span>
+    <div class="sizes-row" role="group" aria-labelledby="size-label"></div>
+  </div>
+  <button class="add" type="button"><i></i><i></i><i></i><i></i><span>הוספה לסל</span></button>
+  <p class="said" role="status"></p>
+</section>
+
+<script src="suit.js"></script>
+</body>
+</html>

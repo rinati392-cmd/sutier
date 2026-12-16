@@ -1,0 +1,117 @@
+/* עמוד מוצר. כל המידות של המסך הראשון נגזרות מ-p: פיקסל אחד בשרטוט של 1440 על 900 */
+.product{--p:min(100vw/1440,100svh/900);--bar:calc(max(96px,112*var(--p)));background:var(--wall);padding-bottom:var(--bar)}
+.skip{position:fixed;z-index:60;inset:0 0 auto auto;padding:14px 22px;background:var(--ink);color:var(--shirt);transform:translateY(-110%)}
+.skip:focus{transform:none}
+.product .header{transition:none}
+.marks{position:fixed;z-index:16;inset:0 0 auto;height:calc(48px + 2*var(--edge));pointer-events:none;mix-blend-mode:difference;color:#fff}
+.marks a{pointer-events:auto}.marks :focus-visible{outline-color:#fff}
+.logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 0}.logo img{display:block;width:clamp(110px,11vw,160px);height:auto}
+.cart-link{position:absolute;left:var(--edge);top:var(--edge);color:#fff;min-height:48px;display:flex;align-items:center;font-size:17px;text-decoration:none}
+.cart-link:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.figure{position:absolute}.figure canvas{display:block;width:100%;height:auto}
+
+/* 1 */
+.look{position:relative;height:calc(100svh - var(--bar));min-height:420px;overflow:hidden;background:var(--wall)}
+.look h1{position:absolute;inset-inline-start:var(--edge);top:max(102px,108*var(--p));font-weight:700;font-size:calc(114*var(--p));line-height:.92;letter-spacing:-.045em}
+.look h1 span{display:block}
+.look .figure{left:calc(50% - 225*var(--p));top:calc(92*var(--p));width:calc(459*var(--p));transform-origin:52% 6%;animation:closer 1.25s var(--pull) both}
+@keyframes closer{from{transform:translateY(calc(96*var(--p))) scale(.6)}}
+.notes{list-style:none}
+.notes li{position:absolute;width:calc(290*var(--p));transform:translateY(-50%);opacity:0;transition:opacity .45s .1s}
+.notes b{display:block;font-weight:600;font-size:max(17px,24*var(--p));line-height:1.25}
+.notes span{display:block;font-size:max(15px,16*var(--p));line-height:1.4;color:#595959}
+.notes .num{display:none}
+.notes li::before{content:"";position:absolute;top:50%;height:1px;width:var(--line);background:var(--ink);transform:scaleX(0);transition:transform .7s var(--settle)}
+.notes li::after{content:"";position:absolute;top:calc(50% - 4px);width:9px;height:9px;background:var(--ink);box-shadow:0 0 0 1.5px var(--shirt);transform:scale(0);transition:transform .35s .45s var(--settle)}
+.notes .r{right:calc(var(--edge))}.notes .r::before{right:calc(100% + 12px);transform-origin:right}.notes .r::after{right:calc(100% + 7px + var(--line))}
+.notes .l{left:calc(var(--edge))}.notes .l::before{left:calc(100% + 12px);transform-origin:left}.notes .l::after{left:calc(100% + 7px + var(--line))}
+.ready .notes li{opacity:1}.ready .notes li::before,.ready .notes li::after{transform:none}
+.ready .notes li:nth-child(2){transition-delay:.12s}.ready .notes li:nth-child(2)::before{transition-delay:.12s}.ready .notes li:nth-child(3)::before{transition-delay:.22s}.ready .notes li:nth-child(4)::before{transition-delay:.32s}
+.product .suits{inset-block-end:calc(22*var(--p));inset-inline:auto var(--edge);transition:none}
+
+/* פס הקנייה, עם סרט המידה מהפתיחה */
+.buy{position:fixed;z-index:15;inset:auto 0 0;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 var(--edge);background:var(--studio);outline:0}
+.buy::before{content:"";position:absolute;inset:auto 0 100%;height:14px;pointer-events:none;background:
+  repeating-linear-gradient(to left,var(--ink) 0 1.5px,transparent 1.5px 60px) bottom/100% 14px no-repeat,
+  repeating-linear-gradient(to left,var(--ink) 0 1px,transparent 1px 12px) bottom/100% 7px no-repeat}
+.buy-info{display:grid;gap:2px;min-width:200px;font-size:17px}.buy-info b{font-weight:600;font-size:22px}
+.sizes{display:flex;align-items:center;gap:18px;font-size:17px}.sizes-row{display:flex}
+.sizes-row button{width:60px;height:54px;border:1px solid var(--ink);margin-inline-start:-1px;font-size:18px;transition:background-color .2s,color .2s}
+.sizes-row button:not([aria-pressed=true]):hover{background:#dedede}.sizes-row [aria-pressed=true]{background:var(--ink);color:var(--shirt)}
+.sizes.ask .sizes-label{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sizes.ask .sizes-row{animation:nudge .35s}
+@keyframes nudge{30%{transform:translateX(-7px)}65%{transform:translateX(5px)}}
+.add{position:relative;min-width:270px;height:58px;background:var(--ink);color:var(--shirt);font-size:19px}
+.add i{position:absolute;width:11px;height:11px;border:solid var(--ink);border-width:0;opacity:0;transition:transform .35s var(--settle),opacity .25s}
+.add i:nth-child(1){top:-8px;right:-8px;border-width:1.5px 1.5px 0 0;transform:translate(6px,-6px)}
+.add i:nth-child(2){top:-8px;left:-8px;border-width:1.5px 0 0 1.5px;transform:translate(-6px,-6px)}
+.add i:nth-child(3){bottom:-8px;right:-8px;border-width:0 1.5px 1.5px 0;transform:translate(6px,6px)}
+.add i:nth-child(4){bottom:-8px;left:-8px;border-width:0 0 1.5px 1.5px;transform:translate(-6px,6px)}
+.add:hover i,.add:focus-visible i{opacity:1;transform:none}
+.said{position:absolute;max-width:calc(100% - 2*var(--edge));box-shadow:0 0 0 1px #ffffff80;inset:auto auto calc(100% + 22px) var(--edge);background:var(--ink);color:var(--shirt);padding:14px 20px;font-size:17px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .35s var(--settle),visibility 0s .25s}
+.said.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--settle)}
+.said a{margin-inline-start:14px;text-underline-offset:5px}
+
+/* 2 */
+.round{position:relative;height:300svh;background:var(--studio)}
+.pin{position:sticky;top:0;height:calc(100svh - var(--bar));overflow:hidden}
+.round h2{position:absolute;inset:50% 0 auto;transform:translateY(-54%);display:flex;justify-content:space-between;padding:0 var(--edge);font-weight:700;font-size:calc(370*var(--p));line-height:.9;letter-spacing:-.055em}
+.round .figure{left:calc(50% - 140*var(--p));top:calc(86*var(--p));width:calc(268*var(--p))}
+.leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.leader line{stroke:var(--ink);stroke-width:1.5}.leader rect{fill:var(--ink);stroke:var(--shirt);stroke-width:1.5}
+.cards{list-style:none}
+.cards li{position:absolute;left:var(--edge);bottom:calc(44*var(--p));width:calc(330*var(--p));padding:calc(20*var(--p)) calc(22*var(--p));background:var(--studio);border:1px solid var(--ink);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .4s var(--settle)}
+.cards li.on{opacity:1;transform:none}
+.cards b{display:block;font-weight:600;font-size:max(20px,28*var(--p));line-height:1.2}.cards span{font-size:max(16px,17*var(--p));line-height:1.5}
+
+/* 3 */
+.facts{display:grid;grid-template-columns:5fr 7fr;gap:0 6%;padding:clamp(80px,13vw,180px) var(--edge);background:var(--ink);color:var(--shirt)}
+.facts h2{font-weight:700;font-size:clamp(52px,8vw,124px);line-height:.92;letter-spacing:-.045em}
+.facts dl div{display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:baseline;padding:24px 0;border-top:1px solid #ffffff55}
+.facts dl div:last-child{border-bottom:1px solid #ffffff55}
+.facts dt{font-weight:600;font-size:clamp(20px,2vw,28px)}.facts dd{font-size:18px;line-height:1.5;color:#cfcfcf}
+.facts a{display:inline-block;padding:6px 0;color:var(--shirt);text-underline-offset:6px;text-decoration-thickness:1.5px}
+.facts :focus-visible{outline-color:var(--shirt)}
+
+/* 4 */
+.other{position:relative;display:block;height:clamp(380px,46vw,640px);overflow:hidden;background:var(--wall);text-decoration:none}
+.other-text{position:absolute;inset:auto var(--edge) clamp(36px,5vw,72px) auto;display:grid;font-size:clamp(18px,1.6vw,24px)}
+.other-text b{font-weight:700;font-size:clamp(56px,10.2vw,170px);line-height:.95;letter-spacing:-.05em}
+.other img{position:absolute;left:8%;top:9%;width:clamp(230px,30vw,460px);height:auto;transition:transform .8s var(--settle)}
+.other:hover img{transform:translateX(3%)}.other:hover b{text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.1em}
+.other:focus-visible{outline-offset:-8px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px var(--edge) 44px;background:var(--studio);font-size:16px}
+
+@media (max-width:1120px) and (orientation:landscape){.buy{gap:18px}.buy-info{min-width:0}.add{min-width:190px}.sizes-row button{width:50px}}
+@media (orientation:portrait),(max-width:760px){
+  .product{--p:min(100vw/390,100svh/800);--bar:148px}
+  .logo img{width:112px}
+  .look h1{top:max(80px,86*var(--p));font-size:calc(62*var(--p))}.look h1 span{display:inline}.look h1{white-space:nowrap}
+  .look{height:auto;min-height:0;overflow:visible}
+  .look::before{content:"";display:block;height:calc(100svh - var(--bar))}
+  .look .figure{left:calc(50% - 139*var(--p));top:calc(150*var(--p));width:calc(270*var(--p));height:calc(100svh - var(--bar) - 150*var(--p));overflow:hidden}
+  .product .suits{inset-block:auto;inset-inline:auto var(--edge);top:calc(100svh - var(--bar) - 64px);flex-direction:column;gap:0}
+  .product .suits button{min-height:44px;text-align:left}.product .suits{top:calc(100svh - var(--bar) - 108px)}.suits button::after{bottom:8px}
+  /* בטלפון: מספרים על החליפה, והפירוט ברשימה מתחת */
+  .notes{background:var(--studio);padding:18px var(--edge) 30px}
+  .notes li,.notes .r,.notes .l{position:static;width:auto;transform:none;display:grid;grid-template-columns:38px 1fr;padding:18px 0;border-bottom:1px solid #10101033;opacity:1;text-align:right}
+  .notes li:last-child{border:0}
+  .notes .l b,.notes .l span{text-align:right}
+  .notes b{font-size:20px}.notes span{font-size:16px;grid-column:2}.notes b{grid-column:2}
+  .notes li::before{display:none}
+  .notes li::after{display:none}
+  .notes .num{display:grid;place-items:center;grid-column:1;position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;margin:-13px 0 0 -13px;background:var(--ink);color:var(--shirt);font-size:15px;box-shadow:0 0 0 1.5px var(--shirt);transform:scale(0);transition:transform .4s var(--settle)}
+  .ready .notes .num{transform:none}
+  .notes li b::before{content:counter(n);counter-increment:n;display:inline-block;width:38px;margin-inline-start:-38px}
+  .notes{counter-reset:n}
+  .buy{display:grid;grid-template:auto auto/110px minmax(0,1fr);gap:10px 18px;align-content:center;padding-block:10px}
+  .buy-info b{font-size:18px}.buy-name{display:none}
+  .sizes{grid-row:1;grid-column:1/-1;gap:0}.sizes-label{width:56px}.sizes-row{flex:1}.sizes-row button{flex:1;width:auto;height:48px}
+  .add{min-width:0;height:56px}
+  .round h2{inset:max(74px,82*var(--p)) 0 auto;transform:none;font-size:calc(104*var(--p))}
+  .round .figure{left:calc(-6*var(--p));top:calc(120*var(--p));width:calc((100svh - var(--bar) - 138*var(--p))*.389)}
+  .cards li{width:calc(164*var(--p));bottom:26px;padding:14px;right:var(--edge);left:auto}
+  .facts{display:block}.facts h2{margin-bottom:44px}.facts dl div{grid-template-columns:1fr;gap:4px;padding:20px 0}
+  .other{height:calc(430*var(--p))}.other img{left:2%;top:12%;width:54vw}.other-text{inset-block:28px auto}.other-text b{font-size:17vw}
+}
+@media (prefers-reduced-motion:reduce){.product *{animation:none!important;transition:none!important}.round{height:auto}.pin{position:relative}.cards{position:absolute;left:var(--edge);bottom:26px}.cards li{opacity:1;transform:none;position:static;margin-top:10px}.leader{display:none}}
+@media (max-width:380px){.logo{left:41%}.logo img{width:92px}.product .menu-button{padding:0 18px}.look .figure{left:calc(50% - 100*var(--p))}.buy{grid-template-columns:96px minmax(0,1fr)}.buy-info b{font-size:16px}}
