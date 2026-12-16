@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הסל | SUTIER</title>
-<link rel="stylesheet" href="style.css?v=8">
+<title>סל ותשלום | SUTIER</title>
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="header">
@@ -17,13 +17,44 @@
   <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
   <a class="cart-link" href="cart.html" aria-current="page">סל (<span class="cart-count">0</span>)</a>
 </header>
-<main class="soon">
-  <h1>הסל</h1>
-  <p>העמוד הזה עוד בבנייה.</p>
-  <a class="cta" href="suit.html">חזרה לחליפה</a>
+<main class="till">
+  <!-- סל ריק -->
+  <section class="bare" hidden>
+    <h1>הסל ריק</h1>
+    <a class="want" href="collection.html">לבחירת חליפה</a>
+  </section>
+
+  <!-- הכול בעמוד אחד: מה קונים, לאן שולחים, תשלום -->
+  <section class="goods" aria-labelledby="goods-title">
+    <h1 id="goods-title">הסל</h1>
+    <ul></ul>
+    <p class="undo" role="status"></p>
+  </section>
+
+  <form class="pay" novalidate aria-labelledby="pay-title">
+    <h2 id="pay-title">לאן לשלוח?</h2>
+    <p class="row"><label for="name">שם מלא</label><input id="name" name="name" autocomplete="name" required><span class="err" id="name-e"></span></p>
+    <p class="row duo"><label for="tel">טלפון</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required><span class="err" id="tel-e"></span></p>
+    <p class="row duo"><label for="email">מייל לקבלה</label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" required><span class="err" id="email-e"></span></p>
+    <p class="row duo"><label for="street">רחוב ומספר</label><input id="street" name="street" autocomplete="street-address" required><span class="err" id="street-e"></span></p>
+    <p class="row duo"><label for="city">עיר</label><input id="city" name="city" autocomplete="address-level2" required><span class="err" id="city-e"></span></p>
+
+    <fieldset>
+      <legend>איך לשלם?</legend>
+      <label><input type="radio" name="by" value="card" checked><span>כרטיס אשראי</span></label>
+      <label><input type="radio" name="by" value="bit"><span>ביט</span></label>
+      <label><input type="radio" name="by" value="apple"><span>Apple Pay</span></label>
+    </fieldset>
+
+    <dl>
+      <div><dt>משלוח</dt><dd>[עלות וזמן חסרים]</dd></div>
+      <div class="sum"><dt>סך הכול</dt><dd>[מחיר חסר]</dd></div>
+    </dl>
+    <button class="want" type="submit">הזמנה ותשלום</button>
+    <p class="done" role="status"></p>
+    <p class="small">אתר הדגמה: אי אפשר עדיין לקנות, והפרטים לא נשמרים ולא נשלחים. החזרות והחלפות: [תנאים חסרים]</p>
+  </form>
 </main>
-<script>
-try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
-</script>
+<script src="cart.js?v=9"></script>
 </body>
 </html>
