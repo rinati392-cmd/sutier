@@ -2,12 +2,6 @@
 .product{--p:min(100vw/1440,100svh/900);--bar:calc(max(96px,112*var(--p)));background:var(--wall);padding-bottom:var(--bar)}
 .skip{position:fixed;z-index:60;inset:0 0 auto auto;padding:14px 22px;background:var(--ink);color:var(--shirt);transform:translateY(-110%)}
 .skip:focus{transform:none}
-.product .header{transition:none}
-.marks{position:fixed;z-index:16;inset:0 0 auto;height:calc(48px + 2*var(--edge));pointer-events:none;mix-blend-mode:difference;color:#fff}
-.marks a{pointer-events:auto}.marks :focus-visible{outline-color:#fff}
-.logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 0}.logo img{display:block;width:clamp(110px,11vw,160px);height:auto}
-.cart-link{position:absolute;left:var(--edge);top:var(--edge);color:#fff;min-height:48px;display:flex;align-items:center;font-size:17px;text-decoration:none}
-.cart-link:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .figure{position:absolute}.figure canvas{display:block;width:100%;height:auto}
 
 /* 1 */
@@ -84,7 +78,6 @@
 @media (max-width:1120px) and (orientation:landscape){.buy{gap:18px}.buy-info{min-width:0}.add{min-width:190px}.sizes-row button{width:50px}}
 @media (orientation:portrait),(max-width:760px){
   .product{--p:min(100vw/390,100svh/800);--bar:148px}
-  .logo img{width:112px}
   .look h1{top:max(80px,86*var(--p));font-size:calc(62*var(--p))}.look h1 span{display:inline}.look h1{white-space:nowrap}
   .look{height:auto;min-height:0;overflow:visible}
   .look::before{content:"";display:block;height:calc(100svh - var(--bar))}
@@ -114,4 +107,4 @@
   .other{height:calc(430*var(--p))}.other img{left:2%;top:12%;width:54vw}.other-text{inset-block:28px auto}.other-text b{font-size:17vw}
 }
 @media (prefers-reduced-motion:reduce){.product *{animation:none!important;transition:none!important}.round{height:auto}.pin{position:relative}.cards{position:absolute;left:var(--edge);bottom:26px}.cards li{opacity:1;transform:none;position:static;margin-top:10px}.leader{display:none}}
-@media (max-width:380px){.logo{left:41%}.logo img{width:92px}.product .menu-button{padding:0 18px}.look .figure{left:calc(50% - 100*var(--p))}.buy{grid-template-columns:96px minmax(0,1fr)}.buy-info b{font-size:16px}}
+@media (max-width:380px){.look .figure{left:calc(50% - 100*var(--p))}.buy{grid-template-columns:96px minmax(0,1fr)}.buy-info b{font-size:16px}}

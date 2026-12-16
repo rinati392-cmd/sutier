@@ -18,13 +18,21 @@ document.documentElement.className =
 <body>
 
 <header class="header">
+  <div class="bar-links">
+    <a href="index.html" aria-current="page">דף הבית</a>
+    <a href="suit.html">החליפות</a>
+    <a href="size-guide.html">מדריך מידות</a>
+  </div>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">תפריט</button>
+  <a class="cart-link" href="cart.html">סל (<span class="cart-count">0</span>)</a>
 </header>
 
 <nav class="menu" id="menu" aria-label="תפריט ראשי" inert>
   <ul>
     <li><a href="index.html" aria-current="page">דף הבית</a></li>
-    <li><a href="collection.html">הקולקציה</a></li>
+    <li><a href="suit.html">החליפות</a></li>
+    <li><a href="size-guide.html">מדריך מידות</a></li>
+    <li><a href="cart.html">הסל</a></li>
   </ul>
 </nav>
 

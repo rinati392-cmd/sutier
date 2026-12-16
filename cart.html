@@ -8,10 +8,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="header">
+  <div class="bar-links">
+    <a href="index.html">דף הבית</a>
+    <a href="suit.html">החליפות</a>
+    <a href="size-guide.html">מדריך מידות</a>
+  </div>
+  <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
+  <a class="cart-link" href="cart.html" aria-current="page">סל (<span class="cart-count">0</span>)</a>
+</header>
 <main class="soon">
   <h1>הסל</h1>
   <p>העמוד הזה עוד בבנייה.</p>
   <a class="cta" href="suit.html">חזרה לחליפה</a>
 </main>
+<script>
+try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
+</script>
 </body>
 </html>

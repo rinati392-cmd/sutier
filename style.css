@@ -21,13 +21,24 @@ button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* כותרת עליונה */
-.header{position:fixed;inset-block-start:0;inset-inline:0;z-index:30;padding:var(--edge);pointer-events:none;transition:opacity .6s .5s}
-.menu-button{pointer-events:auto;min-height:48px;padding:0 26px;background:var(--shirt);font-size:17px;transition:background-color .25s,color .25s}
-.menu-button:hover{background:var(--ink);color:var(--shirt)}
+/* הסרגל העליון: פס שחור עם שנתות של סרט מידה. נכנס מלמעלה כשהעמוד נפתח */
+:root{--top:64px}
+.header{position:fixed;inset:0 0 auto;z-index:30;height:var(--top);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);background:var(--ink);color:var(--shirt);animation:drop .9s .15s var(--settle) both}
+@keyframes drop{from{transform:translateY(-101%)}}
+.header::after{content:"";position:absolute;inset:auto 0 0;height:9px;pointer-events:none;background:
+  repeating-linear-gradient(to left,#ffffffb3 0 1px,transparent 1px 60px) bottom/100% 9px no-repeat,
+  repeating-linear-gradient(to left,#ffffff59 0 1px,transparent 1px 12px) bottom/100% 5px no-repeat;animation:measure 1.5s .55s var(--open) both}
+@keyframes measure{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.bar-links{display:flex;gap:clamp(20px,2.4vw,38px)}
+.header a{position:relative;display:flex;align-items:center;height:calc(var(--top) - 12px);font-size:17px;text-decoration:none;white-space:nowrap}
+.header a:not(.logo)::before{content:"";position:absolute;inset:auto 0 10px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--settle)}
+.header a:hover::before,.header a[aria-current]::before{transform:none}
+.header :focus-visible{outline-color:var(--shirt);outline-offset:2px}
+.header .logo{position:absolute;left:50%;transform:translateX(-50%)}.logo img{display:block;width:clamp(112px,10vw,146px);height:auto}
+.menu-button{display:none;min-height:44px;padding:0 4px;font-size:17px}
 
 /* תפריט */
-.menu{position:fixed;inset:0 0 auto;z-index:20;min-height:min(72svh,560px);padding:calc(var(--edge) + 96px) var(--edge) var(--edge);background:var(--studio);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--open),visibility 0s .7s}
+.menu{position:fixed;inset:0 0 auto;z-index:20;min-height:min(72svh,560px);padding:calc(var(--top) + 40px) var(--edge) var(--edge);background:var(--studio);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--open),visibility 0s .7s}
 .menu.is-open{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--open)}
 .menu ul{list-style:none}
 .menu a{display:inline-block;font-weight:500;letter-spacing:-.03em;font-size:clamp(44px,7.5vw,108px);line-height:1.2;text-decoration:none}
@@ -77,6 +88,8 @@ button{background:none;border:0;cursor:pointer}
 .intro .stage{transform:scale(var(--w));will-change:transform}
 .intro .scene{transform-origin:51% 31%;transform:scale(3)}
 .intro:not(.open) :is(.header,.cta,.suits,.man-hit){opacity:0;visibility:hidden}
+.intro:not(.open) .header,.intro:not(.open) .header::after{animation:none}
+.intro.open .header{animation-delay:.9s}.intro.open .header::after{animation-delay:1.3s}
 .intro:not(.open) .word-sut svg{transform:translateX(101%)}
 .intro:not(.open) .word-ier svg{transform:translateX(-135%)}
 .intro .shots{display:block}
@@ -133,7 +146,7 @@ button{background:none;border:0;cursor:pointer}
   .intro .stage{translate:0 -1.6svh}
   .intro.open .stage{translate:none;transition:transform 1s var(--open),translate 1s var(--open)}
   .tape-value{font-size:18px;inset-block-start:6px}
-  .suits{inset-block:calc(var(--edge) - 2px) auto;gap:18px}
+  .suits{inset-block:calc(var(--top) + 8px) auto;gap:18px}
   .suits button{min-height:52px;font-size:17px}
   .hero .cta{inset-inline:var(--edge);margin-inline:auto;max-width:360px;font-size:17px;padding:0 20px}
 }
@@ -149,3 +162,10 @@ button{background:none;border:0;cursor:pointer}
 .soon{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;padding:var(--edge)}
 .soon h1{font-weight:500;letter-spacing:-.03em;font-size:clamp(44px,7.5vw,108px);line-height:1.1}
 .soon p{font-size:19px;line-height:1.6;max-width:34em}
+
+/* טלפון: הקישורים נכנסים לתפריט */
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+  :root{--top:58px}
+  .menu-button{display:block}.header:has(.menu-button) .bar-links{display:none}
+  .header:not(:has(.menu-button)) .bar-links a:not(:nth-child(2)){display:none}
+}

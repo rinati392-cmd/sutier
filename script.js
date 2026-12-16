@@ -15,6 +15,10 @@
     if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); button.focus(); }
   });
 
+  /* כמה פריטים בסל */
+  function count() { try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {} }
+  addEventListener('pageshow', count);
+
   /* מסך הפתיחה */
   var LENGTH = 3200, MAX = 9000;   /* אורך הפתיחה, והמתנה מקסימלית לקבצים, באלפיות שנייה */
   var calm = root.classList.contains('calm');
