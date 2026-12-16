@@ -21,17 +21,15 @@ button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* הסרגל העליון: פס שחור עם שנתות של סרט מידה. נכנס מלמעלה כשהעמוד נפתח */
+/* הפס השחור למעלה: מתמלא בזמן הטעינה, ונשאר כסרגל הניווט */
 :root{--top:64px}
-.header{position:fixed;inset:0 0 auto;z-index:30;height:var(--top);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);background:var(--ink);color:var(--shirt);animation:drop .9s .15s var(--settle) both}
-@keyframes drop{from{transform:translateY(-101%)}}
-.header::after{content:"";position:absolute;inset:auto 0 0;height:9px;pointer-events:none;background:
-  repeating-linear-gradient(to left,#ffffffb3 0 1px,transparent 1px 60px) bottom/100% 9px no-repeat,
-  repeating-linear-gradient(to left,#ffffff59 0 1px,transparent 1px 12px) bottom/100% 5px no-repeat;animation:measure 1.5s .55s var(--open) both}
-@keyframes measure{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.header{position:fixed;inset:0 0 auto;z-index:30;height:var(--top);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);background:var(--ink);color:var(--shirt);animation:load .9s var(--open) both}
+@keyframes load{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה האמיתית ממלאת אותו */
+.header>*{transition:opacity .6s .7s}
 .bar-links{display:flex;gap:clamp(20px,2.4vw,38px)}
-.header a{position:relative;display:flex;align-items:center;height:calc(var(--top) - 12px);font-size:17px;text-decoration:none;white-space:nowrap}
-.header a:not(.logo)::before{content:"";position:absolute;inset:auto 0 10px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--settle)}
+.header a{position:relative;display:flex;align-items:center;height:var(--top);font-size:17px;text-decoration:none;white-space:nowrap}
+.header a:not(.logo)::before{content:"";position:absolute;inset:auto 0 16px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--settle)}
 .header a:hover::before,.header a[aria-current]::before{transform:none}
 .header :focus-visible{outline-color:var(--shirt);outline-offset:2px}
 .header .logo{position:absolute;left:50%;transform:translateX(-50%)}.logo img{display:block;width:clamp(112px,10vw,146px);height:auto}
@@ -87,9 +85,9 @@ button{background:none;border:0;cursor:pointer}
 .intro .hero{background:var(--studio)}
 .intro .stage{transform:scale(var(--w));will-change:transform}
 .intro .scene{transform-origin:51% 31%;transform:scale(3)}
-.intro:not(.open) :is(.header,.cta,.suits,.man-hit){opacity:0;visibility:hidden}
-.intro:not(.open) .header,.intro:not(.open) .header::after{animation:none}
-.intro.open .header{animation-delay:.9s}.intro.open .header::after{animation-delay:1.3s}
+.intro:not(.open) :is(.cta,.suits,.man-hit){opacity:0;visibility:hidden}
+.intro:not(.open) .header{clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+.intro:not(.open) .header>*{opacity:0;visibility:hidden}
 .intro:not(.open) .word-sut svg{transform:translateX(101%)}
 .intro:not(.open) .word-ier svg{transform:translateX(-135%)}
 .intro .shots{display:block}

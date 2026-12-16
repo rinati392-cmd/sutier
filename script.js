@@ -22,7 +22,7 @@
   /* מסך הפתיחה */
   var LENGTH = 3200, MAX = 9000;   /* אורך הפתיחה, והמתנה מקסימלית לקבצים, באלפיות שנייה */
   var calm = root.classList.contains('calm');
-  var WINDOW = matchMedia('(orientation: portrait)').matches ? 0.36 : 0.34;   /* גודל החלון בשיאו */
+  var WINDOW = matchMedia('(orientation: portrait)').matches ? 0.3 : 0.34;   /* גודל החלון בשיאו */
   var value = document.querySelector('.tape-value');
   var shots = Array.prototype.slice.call(document.querySelectorAll('.shots img'));
   var man = document.querySelector('.man');
