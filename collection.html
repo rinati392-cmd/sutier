@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הקולקציה | SUTIER</title>
 <link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="room/room.css?v=3">
 </head>
 <body>
 <header class="header">
@@ -27,7 +28,22 @@
     <li><a href="cart.html">הסל</a></li>
   </ul>
 </nav>
-<main class="range">
+<main>
+<!-- חדר ההלבשה. מקור הקוד: room/room.src.js -->
+<section class="room" aria-label="חדר הלבשה: מלבישים את הדוגמן">
+  <p class="name" aria-hidden="true"><b>שחורה</b> <span></span></p>
+  <canvas class="world" tabindex="-1" aria-hidden="true"></canvas>
+  <div class="pick" role="group" aria-label="בחירת חליפה לדוגמן"></div>
+  <div class="deal">
+    <h2 id="suit-name" aria-live="polite">חליפה שחורה</h2>
+    <p class="parts">שני חלקים: ז׳קט ומכנסיים</p>
+    <a class="want" href="suit.html?suit=black">אני רוצה את החליפה הזאת</a>
+  </div>
+  <p class="how-to"><span>גררו חליפה מהקולב אל הדוגמן.</span> <span>סובבו אותו באצבע, ולחצו עליו כדי להתקרב.</span></p>
+  <a class="skip-room" href="#all">לכל החליפות</a>
+</section>
+
+<div class="range" id="all">
   <h1>הקולקציה</h1>
   <!-- קטגוריה חדשה = ul נוסף באותו מבנה -->
   <ul aria-label="חליפות לגבר">
@@ -40,6 +56,7 @@
     <li><a href="suit.html?suit=sky"><span class="shot"><img src="suits/sky.webp" width="630" height="1620" alt="הדוגמן לובש חליפה תכלת עם וסט" loading="lazy"></span><b>תכלת עם וסט</b></a></li>
     <li><a href="suit.html?suit=beige"><span class="shot"><img src="suits/beige.webp" width="630" height="1620" alt="הדוגמן לובש חליפה בז׳" loading="lazy"></span><b>בז׳</b></a></li>
   </ul>
+</div>
 </main>
 
 <footer class="base">
@@ -53,6 +70,7 @@
 <script>
 try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
 </script>
+<script src="room/room.js?v=3"></script>
 <script src="menu.js?v=16"></script>
 </body>
 </html>

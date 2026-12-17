@@ -21,7 +21,7 @@ function start() {
 
   /* ---------- הדוגמן: קנבס שמצטייר מהפריימים האמיתיים ---------- */
   const H = 1.94, W = H * 630 / 1620, pw = innerWidth < 700 ? 420 : 630, ph = pw * 1620 / 630;
-  const sheet = document.createElement('canvas'); sheet.width = pw; sheet.height = ph; const sx = sheet.getContext('2d');
+  const sheet = document.createElement('canvas'); sheet.width = pw; sheet.height = ph; const sx = sheet.getContext('2d', { willReadFrequently: false });
   const skin = new CanvasTexture(sheet); skin.colorSpace = SRGBColorSpace; skin.minFilter = LinearFilter; skin.generateMipmaps = false;
   const man = new Group(), body = new Mesh(new PlaneGeometry(W, H), flat({ map: skin })); body.position.set(-.069 * W, H / 2 - .024, 0); body.renderOrder = 20;
   const manShadow = shade(.95, .34, 1); man.add(body, manShadow); scene.add(man);
@@ -37,24 +37,6 @@ function start() {
     return pic(still(k));
   }
   function warm(k) { const t = SUITS[k][5]; if (!t) return; for (let n = jump > 1 && t[0] ? 48 : Math.min(...t); n <= Math.max(...t); n += jump) pic(turn(n)); }
-
-  /* ---------- המראה: מראה את הגב, חיה לפי הסיבוב ---------- */
-  const glass = document.createElement('canvas'); glass.width = 330; glass.height = 840; const gx = glass.getContext('2d');
-  const gt = new CanvasTexture(glass); gt.colorSpace = SRGBColorSpace;
-  const mirror = new Group(), MW = .78, MH = 1.98;
-  mirror.add(new Mesh(new PlaneGeometry(MW, MH), new MeshBasicMaterial({ map: gt, toneMapped: false })));
-  [[0, MH / 2, MW + .05, .028], [0, -MH / 2, MW + .05, .028], [-MW / 2, 0, .028, MH + .02], [MW / 2, 0, .028, MH + .02]].forEach(([x, y, w, h]) => { const m = new Mesh(new BoxGeometry(w, h, .05), black); m.position.set(x, y, 0); mirror.add(m); });
-  [-1, 1].forEach(s => { const leg = new Mesh(new BoxGeometry(.03, .07, .34), black); leg.position.set(s * MW * .42, -MH / 2 - .035, 0); mirror.add(leg); });
-  const mirrorShadow = shade(1.15, .5, .7); scene.add(mirror, mirrorShadow);
-  let glassKey = '';
-  function reflect() {
-    const t = SUITS[cur][5], src = t ? frame(cur, clamp(1 - angle, .005)) : null, id = cur + (src ? src.i.src : '') + wallNow;
-    if (id === glassKey) return; glassKey = id;
-    const g = gx.createLinearGradient(0, 0, 330, 840); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, wallNow); g.addColorStop(1, '#cfcfcf'); gx.setTransform(1, 0, 0, 1, 0, 0); gx.fillStyle = g; gx.fillRect(0, 0, 330, 840);
-    if (src && src.ok) { const h = 730, w = h * 420 / 1080; gx.setTransform(-1, 0, 0, 1, 330, 0); gx.globalAlpha = .93; gx.drawImage(src.i, (330 - w) / 2 - 22, 78, w, h); gx.globalAlpha = 1; gx.setTransform(1, 0, 0, 1, 0, 0); }
-    gx.fillStyle = 'rgba(255,255,255,.16)'; gx.beginPath(); gx.moveTo(30, 0); gx.lineTo(120, 0); gx.lineTo(-60, 840); gx.lineTo(-150, 840); gx.fill();
-    gt.needsUpdate = true;
-  }
 
   /* ---------- הקולב ---------- */
   const rail = new Group(); scene.add(rail);
@@ -78,7 +60,7 @@ function start() {
 
   /* ---------- מצב ---------- */
   let cur = 'black', angle = 0, aim = 0, spin = 0, wiggle = 0, wallNow = '#ededed', busy = false, drag = null, hover = null, idle = 0, touched = false;
-  let zoom = 0, zoomTo = 0, zx = 0, zy = 1.4, mx = 0, my = 0, pmx = 0, pmy = 0, tall = false, base = {}, mix01 = 1, prev = null, drawn = '', mirrorOut = 0;
+  let zoom = 0, zoomTo = 0, zx = 0, zy = 1.4, mx = 0, my = 0, pmx = 0, pmy = 0, tall = false, base = {}, mix01 = 1, prev = null, drawn = '';
   let scale = 1;
   function layout() {
     const w = room.clientWidth, h = room.clientHeight; tall = w / h < .95 || w < 900 && h > w;
@@ -88,7 +70,7 @@ function start() {
     const foot = tall ? 158 : 96, head = tall ? 86 : 10, size = (tall ? 2.54 : 2.17) / (1 - (foot + head) / h);
     base = { high: size, low: -foot / h * size };
     const visW = base.high * w / h;
-    base.d = base.high / 2 / Math.tan(cam.fov * Math.PI / 360); base.y = base.low + base.high / 2; base.x = tall ? 0 : clamp(visW * .075, .1, .42);
+    base.d = base.high / 2 / Math.tan(cam.fov * Math.PI / 360); base.y = base.low + base.high / 2; base.x = tall ? 0 : clamp(visW * .1, .1, .6);
     scale = tall ? Math.min(.86, visW * .47) : 1;
     /* מסילה: במחשב נכנסת לעומק מימין, בטלפון לרוחב מעל הראש */
     const R = tall ? visW / 2 - .02 : visW / 2 + base.x, a = tall ? new Vector3(-R, 2.5, -.55) : new Vector3(Math.max(.62, R * .42), 1.72, -1.15), b = tall ? new Vector3(R, 2.5, -.55) : new Vector3(R + .35, 1.72, .12);
@@ -96,7 +78,6 @@ function start() {
     bar.position.copy(mid); bar.scale.set(1, len + .5, 1); bar.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), dir.clone().normalize());
     wires.forEach((m, i) => { m.position.copy(a.clone().lerp(b, i ? .8 : .12)); m.position.y += 1.5; });
     racks.forEach((r, i) => { const t = tall ? (i + .5) / 7 * .86 + .07 : .05 + i * .1; r.home.copy(a.clone().lerp(b, t)); r.g.position.copy(r.home); r.g.scale.setScalar(scale); r.g.rotation.y = tall ? -.12 : -.42; const o = tall ? 2 + i : 2 + i; r.order = o; });
-    mirror.position.set(tall ? -visW * .3 : -1.06, MH / 2 + .07, tall ? -.75 : -.72); mirror.rotation.y = tall ? .42 : .46; base.mx = mirror.position.x; mirror.scale.setScalar(tall ? .86 : 1); if (tall) mirror.position.y = MH / 2 * .86 + .06;
     wake();
   }
   function paint() {
@@ -138,7 +119,7 @@ function start() {
     $('.parts').textContent = s[4] === 3 ? 'שלושה חלקים: ז׳קט, וסט ומכנסיים' : 'שני חלקים: ז׳קט ומכנסיים'; $('.deal .want').href = 'suit.html?suit=' + cur;
     document.querySelectorAll('.pick button').forEach((b, i) => b.setAttribute('aria-pressed', KEYS[i] === cur)); setTimeout(() => room.classList.remove('swap'), 260);
   }
-  function hint(text) { const h = $('.how-to'); if (text) { h.innerHTML = text; h.classList.remove('off'); clearTimeout(hint.t); hint.t = setTimeout(() => h.classList.add('off'), 3200); } else if (touched) h.classList.add('off'); }
+  function hint() { if (touched) $('.how-to').classList.add('off'); }
 
   /* ---------- ידיים ---------- */
   const p2 = new Vector2(), v3 = new Vector3();
@@ -167,14 +148,14 @@ function start() {
     } else {
       const turnIt = dx / Math.min(innerWidth, 900) * 2.3;
       if (SUITS[cur][5]) { let n = angle + turnIt; if (n < 0 || n > 1) { wiggle = clamp(wiggle + turnIt * .25, -.16, .16); n = clamp(n); } angle = aim = n; spin = turnIt; }
-      else { wiggle = clamp(wiggle + turnIt * .3, -.2, .2); if (!drag.told && Math.abs(e.clientX - drag.x) > 40) { drag.told = true; hint('<span>בדגם הזה מסתובבות השחורה והאפורה.</span>'); } }
+      else wiggle = clamp(wiggle + turnIt * .3, -.2, .2);
       if (zoom > .5) zy = clamp(zy + dy / innerHeight * base.high * .5, .35, 1.75);
       touched = true;
     }
     wake();
   });
   function up(e) {
-    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; view.classList.remove('grabbing');
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; view.classList.remove('grabbing'); if (e.type === 'pointercancel' && !d.fly) return wake();   /* הדפדפן לקח את המחווה לגלילה */
     if (d.rack) {
       if (!d.moved) wear(d.rack.k);
       else if (d.over) { const p = d.fly.position.clone(); scene.remove(d.fly); wear(d.rack.k, p); }
@@ -184,6 +165,8 @@ function start() {
     }
     wake();
   }
+  /* נגיעה בחליפה (או בתקריב) שייכת לחדר. נגיעה בכל מקום אחר גוללת את הדף */
+  view.addEventListener('touchstart', e => { if (e.touches.length > 1) return; const h = pickAt(e.touches[0]); if (h && (h.rack || zoomTo)) e.preventDefault(); }, { passive: false });
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
   view.addEventListener('pointerleave', () => { if (hover) hover.want = 0; hover = null; wake(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { zoomTo = 0; wake(); } });
@@ -201,17 +184,16 @@ function start() {
     racks.forEach(r => { r.out += (r.want - r.out) * .16; r.v += (-38 * r.swing - 2.1 * r.v) * dt; r.swing += r.v * dt; if (Math.abs(r.v) + Math.abs(r.swing) > .003 || Math.abs(r.want - r.out) > .004) live = true; r.arm.rotation.z = r.swing * .32; r.arm.position.z = r.out * .16; const lift = r.out > .5 ? 14 : 0; r.sh.renderOrder = (r.order + lift) * 2 - 14; r.coat.renderOrder = (r.order + lift) * 2 - 13; r.wood.forEach(m => { m.renderOrder = -13 + r.order; }); });
     const e = calm ? 1 : .09; zoom += (zoomTo - zoom) * e; if (Math.abs(zoomTo - zoom) > .002) live = true; room.classList.toggle('near', zoomTo > 0);
     if (!calm) { mx += (pmx - mx) * .07; my += (pmy - my) * .07; if (Math.abs(pmx - mx) + Math.abs(pmy - my) > .003) live = true; }
-    const mo = SUITS[cur][5] ? 0 : 1; mirrorOut += (mo - mirrorOut) * (calm ? 1 : .07); if (Math.abs(mo - mirrorOut) > .003) live = true;
-    mirror.position.x = base.mx - ease(clamp(mirrorOut)) * 2.2; mirrorShadow.position.set(mirror.position.x, .001, mirror.position.z);
     body.rotation.y = wiggle; room.style.setProperty('--mx', (-mx).toFixed(3));
     const z = ease(clamp(zoom)), d = mix(base.d, base.d * (tall ? .36 : .46), z);
     cam.position.set(mix(base.x + mx * .09, zx, z), mix(base.y - my * .03 + .05, zy, z), d); cam.lookAt(mix(base.x, zx, z), mix(base.y, zy, z), 0);
-    cam.updateProjectionMatrix(); paint(); reflect(); renderer.render(scene, cam);
+    cam.updateProjectionMatrix(); paint(); renderer.render(scene, cam);
     if (live || drag) requestAnimationFrame(loop); else on = false;
   }
   rackOf('black').coat.visible = rackOf('black').sh.visible = false;
   new ResizeObserver(layout).observe(room); layout(); pic(still('black')).p.then(() => { warm('black'); tell(); });
   /* רמז בתוך העולם: חליפה אחת מתנדנדת עד שנוגעים */
   if (!calm) { let n = 0; const t = setInterval(() => { if (touched || n++ > 5) return clearInterval(t); const r = racks[[1, 0, 3][n % 3]]; r.v += 1.5; wake(); }, 2600); }
+  new IntersectionObserver(x => { if (!x[0].isIntersecting && zoomTo) { zoomTo = 0; wake(); } }).observe(room);
   window.__room = { wear, get s() { return { cur, angle, zoom, busy, on }; } };
 }
