@@ -24,9 +24,9 @@
 .product .suits{inset-block-end:calc(22*var(--p));inset-inline:auto var(--edge);transition:none}
 
 /* דוגמיות מהבד עצמו. הסדר: כמו KEYS ב-suit.js */
-.product .suits{gap:4px}
-.product .suits button{width:44px;min-height:44px;background:url(suits/swatches.webp) content-box;background-size:calc(7*36px) 36px;padding:4px;position:relative}
-.product .suits button::after{inset:0;height:auto;background:none;border:2px solid var(--ink);transform:none;opacity:0;transition:opacity .2s}
+.product .suits{gap:0}
+.product .suits button{width:44px;min-height:44px;background:url(suits/swatches.webp?v=12) content-box;background-size:182px 26px;padding:9px;position:relative}
+.product .suits button::after{inset:5px;height:auto;background:none;border:1px solid var(--ink);transform:none;opacity:0;transition:opacity .2s}
 .product .suits button:not([aria-pressed=true]):hover::after{opacity:.4}.product .suits [aria-pressed=true]::after{opacity:1}
 
 /* פס הקנייה, עם סרט המידה מהפתיחה */

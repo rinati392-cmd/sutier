@@ -133,7 +133,7 @@
       });
     });
   }
-  $('.suits').innerHTML = KEYS.map(function (k, i) { return '<button type="button" aria-label="' + SUITS[k].name + '" title="' + SUITS[k].name + '" style="background-position:' + (4 - i * 36) + 'px 4px;background-origin:border-box"></button>'; }).join('');
+  $('.suits').innerHTML = KEYS.map(function (k, i) { return '<button type="button" aria-label="' + SUITS[k].name + '" title="' + SUITS[k].name + '" style="background-position:' + (9 - i * 26) + 'px 9px;background-origin:border-box"></button>'; }).join('');
   $$('.suits button').forEach(function (b, i) { b.onclick = function () { wear(KEYS[i]); }; });
   function all() { var a = [get(107)]; for (var i = 0; i < 107; i += step) a.push(get(i)); return a; }
 

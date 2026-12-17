@@ -15,7 +15,7 @@
   line.style.height = (1 + OPEN + STEP * (suits.length - 1) + .55) * 100 + 'svh';
   rail.innerHTML = suits.map(function (s) {
     var k = $('.who', s).href.split('suit=')[1], n = $('.who', s).getAttribute('aria-label');
-    return '<button type="button" aria-label="' + n + '" title="' + n + '"><i style="background-position:' + -36 * SWATCH.indexOf(k) + 'px 0"></i></button>';
+    return '<button type="button" aria-label="' + n + '" title="' + n + '"><i style="background-position:' + -26 * SWATCH.indexOf(k) + 'px 0"></i></button>';
   }).join('');
   var buttons = all('button', rail);
   buttons.forEach(function (b, i) { b.onclick = function () { scrollTo({ top: line.offsetTop + innerHeight * (OPEN + STEP * (i + .12)), behavior: 'smooth' }); }; });

@@ -74,7 +74,7 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 .has-turned .turn{visibility:visible}
 .has-turned .man{visibility:hidden}
 .man-hit{position:absolute;z-index:1;left:calc(50% + (var(--man-x) - var(--man)/2)*var(--u));top:calc(50% + (var(--man-bottom) - var(--man)*2.8415)*var(--u));width:calc(var(--man)*var(--u));height:calc(var(--man)*2.8415*var(--u))}
-.hero .suits i{display:block;width:36px;height:36px;background:url(suits/swatches.webp);background-size:252px 36px;transition:scale .25s}.hero .suits button{width:44px;min-height:44px;padding:4px}.hero .suits button::after{inset:0;height:auto;background:none;border:2px solid var(--ink);transform:none;opacity:0;transition:opacity .2s}.hero .suits button:hover::after{opacity:.4}.hero .suits [aria-pressed=true]::after{opacity:1}
+.hero .suits i{display:block;width:36px;height:36px;background:url(suits/swatches.webp?v=12);background-size:252px 36px;transition:scale .25s}.hero .suits button{width:44px;min-height:44px;padding:4px}.hero .suits button::after{inset:0;height:auto;background:none;border:2px solid var(--ink);transform:none;opacity:0;transition:opacity .2s}.hero .suits button:hover::after{opacity:.4}.hero .suits [aria-pressed=true]::after{opacity:1}
 :is(.hero .suits,.rail) button:active i{scale:.9}
 .suits{position:absolute;z-index:2;inset-block-end:var(--edge);inset-inline-end:var(--edge);display:flex;gap:4px;transition:opacity .6s 1s}
 .suits button{position:relative;min-height:54px;font-size:var(--t4);white-space:nowrap}
@@ -227,7 +227,7 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 .scan{position:absolute;z-index:9;inset:0 0 auto;height:2px;background:var(--ink);visibility:hidden;pointer-events:none}
 .rail{position:absolute;z-index:10;left:calc(var(--edge) - 4px);bottom:34px;display:flex;gap:4px;direction:rtl;opacity:0;visibility:hidden;transition:opacity .4s}
 .lit .rail{opacity:1;visibility:visible}
-.rail button{position:relative;width:44px;height:44px;padding:4px}.rail i{display:block;width:36px;height:36px;background:url(suits/swatches.webp);background-size:252px 36px}
+.rail button{position:relative;width:44px;height:44px;padding:4px}.rail i{display:block;width:36px;height:36px;background:url(suits/swatches.webp?v=12);background-size:252px 36px}
 .rail button::after{content:"";position:absolute;inset:0;border:2px solid var(--ink);opacity:0;transition:opacity .2s}.rail button:hover::after{opacity:.35}.rail [aria-pressed=true]::after{opacity:1!important}
 @media (max-width:900px),(orientation:portrait){
   .on .hold{--fh:min(calc(100svh - var(--top) - 246px),190vw);--ft:calc(var(--top) + 94px)}
@@ -377,3 +377,24 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 .cut:has(.up) img:not(.up){visibility:hidden;transition:visibility 0s .5s}
 .goods li h2{margin-bottom:14px}
 @media (orientation:portrait){.promise{max-width:calc(100% - 2*var(--edge) - 104px)}}
+
+/* הסמל באמצע ההדר, בדף הבית. נעלם בגלילה */
+.mark{position:absolute;left:50%;top:50%;width:38px;height:38px;translate:-50% -50%}
+html:not(.intro) .mark{transition:opacity .3s,translate .45s var(--settle),visibility 0s}
+html.scrolled .mark{opacity:0;visibility:hidden;translate:-50% -85%;transition:opacity .25s,translate .35s var(--settle),visibility 0s .3s}
+
+/* כפתורים מעודנים: דוגמית קטנה, מסגרת דקה במרחק. שטח הלחיצה נשאר 44 */
+:is(.hero .suits,.rail) button,.product .suits button{width:44px;height:44px;min-height:44px;padding:9px}
+:is(.hero .suits,.rail) i{width:26px;height:26px;background-size:182px 26px}
+.product .suits button{background-size:182px 26px}
+:is(.hero .suits,.rail) button::after,.product .suits button::after{inset:5px;border-width:1px}
+.hero .suits,.rail,.product .suits{gap:0}
+.cta,.want{min-height:50px;padding:0 26px;font-size:var(--t4);font-weight:500;letter-spacing:.005em}
+.pay .want{min-height:54px;font-size:var(--t4)}
+@media (orientation:portrait){
+  /* המשפט והדוגמיות משני צידי הדוגמן, מתחת ללוגו */
+  .promise{inset-block:calc(50% + 4.5*var(--u)) auto;inset-inline:auto;right:var(--edge);left:calc(50% + 19*var(--u));max-width:none}
+  .hero .suits{inset-block:calc(50% + 4.5*var(--u) - 5px) auto;inset-inline:auto;left:calc(var(--edge) - 9px)}
+  .hero .cta{max-width:270px;padding:0 16px}
+  .on .say .want{min-height:50px}
+}

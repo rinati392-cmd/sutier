@@ -15,6 +15,10 @@
     if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); button.focus(); }
   });
 
+  /* הסמל בהדר: רק בראש הדף */
+  function atTop() { root.classList.toggle('scrolled', scrollY > 30); }
+  addEventListener('scroll', atTop, { passive: true }); addEventListener('pageshow', atTop);
+
   /* כמה פריטים בסל */
   function count() { try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {} }
   addEventListener('pageshow', count);
@@ -76,7 +80,7 @@
   function finish() {
     root.classList.add('open');
     setTimeout(function () {
-      root.className = '';
+      root.className = ''; atTop();
       root.removeAttribute('style');
     }, calm ? 500 : 2600);
   }
