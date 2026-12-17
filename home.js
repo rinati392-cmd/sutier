@@ -1,5 +1,9 @@
 /* תנועה עדינה בגלילה: הלוגו והדוגמן בהירו, ואחריהם במת הקולקציה */
 (function () {
+  /* ריחוף על רצועה: הדוגמן לובש את החליפה הזאת כולה */
+  var cut = document.querySelector('.cut'), layers = cut.querySelectorAll('img');
+  [].forEach.call(cut.querySelectorAll('a'), function (a, i) { a.onpointerenter = function (e) { if (e.pointerType === 'mouse') [].forEach.call(layers, function (m, k) { m.classList.toggle('up', k === i); }); }; });
+  cut.onpointerleave = function () { [].forEach.call(layers, function (m) { m.classList.remove('up'); }); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerHeight < 520) return;   /* טלפון שוכב: שורה פשוטה */
   history.scrollRestoration = 'manual';
   var $ = function (s, e) { return (e || document).querySelector(s); }, all = function (s, e) { return [].slice.call((e || document).querySelectorAll(s)); };
@@ -24,6 +28,8 @@
       m.style.setProperty('--w', Math.max(0, m.className === 'r' ? m.offsetLeft - 12 - x : x - m.offsetLeft - m.offsetWidth - 12) + 'px');
     });
   }
+  /* אזור, איפה במסך מתחילים, ואורך התנועה בגבהי מסך */
+  var zones = [['.same', .8, .7], ['.how', .6, .6], ['.trust', 1, 1.6], ['.ready-now', 1, 1]].map(function (z) { return [$(z[0]), z[1], z[2]]; });
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   var a = 0, b = -1, busy = false, now = -2, near = false;
   function tick() {
@@ -34,6 +40,7 @@
     hero.style.setProperty('--q', a.toFixed(4));
     if (!near && b > -1) { near = true; all('img', line).forEach(function (i) { i.loading = 'eager'; }); }
     stage(h);
+    zones.forEach(function (z) { var r = z[0].getBoundingClientRect(); if (r.bottom < -h || r.top > 2 * h) return; z[0].style.setProperty('--q', clamp((h * z[1] - r.top) / (h * z[2])).toFixed(4)); });
     if (still) busy = false; else requestAnimationFrame(tick);
   }
   function stage(h) {

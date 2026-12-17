@@ -5,14 +5,13 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אודות ויצירת קשר | SUTIER</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="header">
   <div class="bar-links">
     <a href="index.html">דף הבית</a>
     <a href="collection.html">קולקציה</a>
-    <a href="size-guide.html">מדריך מידות</a>
     <a href="about.html" aria-current="page">אודות</a>
   </div>
   <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
@@ -24,8 +23,8 @@
     <div class="tale">
       <p class="lead">SUTIER היא חנות חליפות לגברים. היא נבנתה לאנשי עסקים, שיש להם פגישה בבוקר ולא חצי יום לחפש מה ללבוש.</p>
       <p>לכן קיצרנו. כל החליפות מוצגות על אותו אדם ובאותה עמידה, כך שההבדל היחיד שרואים הוא החליפה. אחר כך בוחרים מידה, והסל והתשלום נמצאים בעמוד אחד.</p>
-      <p>לצד החליפות שלנו יגיעו לכאן גם מותגים נוספים. [שמות המותגים: אחרי חתימת הסכמים]</p>
-      <p>[הסיפור מאחורי SUTIER: מי הקים, מתי ולמה. שניים או שלושה משפטים]</p>
+      <p>לצד החליפות שלנו יגיעו לכאן גם מותגים נוספים.</p>
+      <!-- חסר: הסיפור מאחורי SUTIER -->
       <a class="want" href="collection.html">לקולקציה</a>
     </div>
   </section>
@@ -33,14 +32,8 @@
   <div class="turner"><canvas width="420" height="1080" role="img" aria-label="הדוגמן של SUTIER בחליפה שחורה"></canvas></div>
   <section class="hello" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">נעים להכיר</h2>
-    <p class="lead">שאלה על מידה, על הזמנה או על חליפה? כתבו לנו.</p>
-    <dl>
-      <div><dt>וואטסאפ</dt><dd>[מספר חסר]</dd></div>
-      <div><dt>טלפון</dt><dd>[מספר חסר]</dd></div>
-      <div><dt>מייל</dt><dd>[כתובת חסרה]</dd></div>
-      <div><dt>שעות מענה</dt><dd>[ימים ושעות חסרים]</dd></div>
-      <div><dt>כתובת העסק</dt><dd>[כתובת חסרה]</dd></div>
-    </dl>
+    <p class="lead">שאלה על מידה, על הזמנה או על חליפה? דרכי הקשר יתפרסמו כאן עם פתיחת החנות.</p>
+    <!-- חסר: וואטסאפ, טלפון, מייל, שעות מענה, כתובת. המבנה: <dl><div><dt>וואטסאפ</dt><dd></dd></div></dl> -->
     <p>רוצים להחזיר או להחליף? <a href="service.html#shipping">כך זה עובד</a></p>
   </section>
 </main>
@@ -48,14 +41,14 @@
 <footer class="base">
   <a class="base-logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
   <nav aria-label="תחתית האתר">
-    <a href="collection.html">קולקציה</a><a href="size-guide.html">מדריך מידות</a><a href="about.html">אודות</a><a href="about.html#contact">יצירת קשר</a>
+    <a href="collection.html">קולקציה</a><a href="about.html">אודות</a><a href="about.html#contact">יצירת קשר</a>
     <a href="service.html#shipping">משלוחים והחזרות</a><a href="service.html#terms">תקנון</a><a href="service.html#privacy">פרטיות</a><a href="service.html#accessibility">נגישות</a>
   </nav>
-  <p>אתר הדגמה. המידות לדוגמה, ואי אפשר עדיין לקנות.</p>
+  <p>אתר הדגמה. המידות לדוגמה, המחירים יתפרסמו עם פתיחת החנות, ועד אז אי אפשר לקנות.</p>
 </footer>
 <script>
 try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
 </script>
-<script src="about.js?v=10"></script>
+<script src="about.js?v=11"></script>
 </body>
 </html>
