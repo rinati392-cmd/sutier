@@ -35,18 +35,21 @@ button{background:none;border:0;cursor:pointer}
 body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה האמיתית ממלאת אותו */
 .header>*{transition:opacity .6s .7s}
 .bar-links{display:flex;gap:clamp(20px,2.4vw,38px)}
-.header a{position:relative;display:flex;align-items:center;height:var(--top);font-size:var(--t4);text-decoration:none;white-space:nowrap}
+.header a{position:relative;display:flex;align-items:center;height:var(--top);font-size:var(--t5);text-decoration:none;white-space:nowrap}
 .header a:not(.logo)::before{content:"";position:absolute;inset:auto 0 16px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--settle)}
 .header a:hover::before,.header a[aria-current]::before{transform:none}
 .header :focus-visible{outline-color:var(--shirt);outline-offset:2px}
 .header .logo{position:absolute;left:50%;transform:translateX(-50%)}.logo img{display:block;width:clamp(112px,10vw,146px);height:auto}
-.menu-button{display:none;min-height:44px;padding:0 4px;font-size:var(--t4)}
+.menu-button{display:none;position:relative;width:44px;height:44px;margin-inline-start:-11px}
+.menu-button i{position:absolute;left:11px;right:11px;top:21px;height:1.5px;background:currentColor;transition:transform .35s var(--settle),opacity .2s}
+.menu-button i:nth-child(1){transform:translateY(-7px)}.menu-button i:nth-child(3){transform:translateY(7px)}
+.menu-button[aria-expanded=true] i:nth-child(1){transform:rotate(45deg)}.menu-button[aria-expanded=true] i:nth-child(2){opacity:0}.menu-button[aria-expanded=true] i:nth-child(3){transform:rotate(-45deg)}
 
 /* תפריט */
-.menu{position:fixed;inset:0 0 auto;z-index:20;min-height:min(72svh,560px);padding:calc(var(--top) + 40px) var(--edge) var(--edge);background:var(--studio);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--open),visibility 0s .7s}
+.menu{position:fixed;inset:0 0 auto;z-index:20;padding:calc(var(--top) + 40px) var(--edge) var(--edge);background:var(--studio);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--open),visibility 0s .7s}
 .menu.is-open{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--open)}
 .menu ul{list-style:none}
-.menu a{display:inline-block;font-weight:500;letter-spacing:-.03em;font-size:var(--t1);line-height:.86;text-decoration:none}
+.menu a{display:inline-block;font-weight:500;letter-spacing:-.03em;font-size:var(--t2);line-height:1.6;text-decoration:none}
 .menu a:hover,.menu a[aria-current]{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em}
 
 /* הירו: כל המידות נגזרות מ-u, כדי שהדוגמן והאותיות יישארו צמודים בכל מסך */
@@ -175,7 +178,6 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 @media (max-width:760px),(orientation:portrait) and (max-width:900px){
   :root{--top:58px}
   .menu-button{display:block}.header:has(.menu-button) .bar-links{display:none}
-  .header:not(:has(.menu-button)) .bar-links a:not(:nth-child(2)){display:none}
 }
 
 /* הגלילה מההירו: האותיות נפתחות קצת, והדוגמן מתקרב קצת. home.js מזין q (0 עד 1) */

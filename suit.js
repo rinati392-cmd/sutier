@@ -51,11 +51,6 @@
   var small = matchMedia('(orientation: portrait), (max-width: 760px)');
   var step = matchMedia('(max-width: 760px)').matches ? 2 : 1;
 
-  /* תפריט */
-  var mb = $('.menu-button'), menu = $('#menu');
-  function setMenu(o) { menu.classList.toggle('is-open', o); menu.inert = !o; mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'סגירה' : 'תפריט'; }
-  mb.onclick = function () { setMenu(!menu.classList.contains('is-open')); };
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); mb.focus(); } });
 
   /* פריימים: קודם המנוחה, אחר כך השאר ברקע */
   var frames = {};

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>סל ותשלום | SUTIER</title>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header class="header">
@@ -14,9 +14,19 @@
     <a href="collection.html">קולקציה</a>
     <a href="about.html">אודות</a>
   </div>
+  <button class="menu-button" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
   <a class="cart-link" href="cart.html" aria-current="page">סל (<span class="cart-count">0</span>)</a>
 </header>
+
+<nav class="menu" id="menu" aria-label="תפריט ראשי" inert>
+  <ul>
+    <li><a href="index.html">דף הבית</a></li>
+    <li><a href="collection.html">קולקציה</a></li>
+    <li><a href="about.html">אודות וקשר</a></li>
+    <li><a href="cart.html" aria-current="page">הסל</a></li>
+  </ul>
+</nav>
 <main class="till">
   <!-- סל ריק -->
   <section class="bare" hidden>
@@ -64,6 +74,7 @@
   </nav>
   <p>אתר הדגמה. המידות לדוגמה, המחירים יתפרסמו עם פתיחת החנות, ועד אז אי אפשר לקנות.</p>
 </footer>
-<script src="cart.js?v=13"></script>
+<script src="cart.js?v=14"></script>
+<script src="menu.js?v=14"></script>
 </body>
 </html>

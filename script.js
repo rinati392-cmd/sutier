@@ -1,20 +1,6 @@
 (function () {
   var root = document.documentElement;
 
-  /* תפריט */
-  var button = document.querySelector('.menu-button');
-  var menu = document.getElementById('menu');
-  function setMenu(open) {
-    menu.classList.toggle('is-open', open);
-    menu.inert = !open;
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'סגירה' : 'תפריט';
-  }
-  button.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); button.focus(); }
-  });
-
   /* הסמל בהדר: רק בראש הדף */
   function atTop() { root.classList.toggle('scrolled', scrollY > 30); }
   addEventListener('scroll', atTop, { passive: true }); addEventListener('pageshow', atTop);

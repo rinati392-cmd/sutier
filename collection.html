@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הקולקציה | SUTIER</title>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header class="header">
@@ -14,9 +14,19 @@
     <a href="collection.html" aria-current="page">קולקציה</a>
     <a href="about.html">אודות</a>
   </div>
+  <button class="menu-button" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <a class="logo" href="index.html" aria-label="SUTIER, לדף הבית"><img src="images/logo-white.svg" width="150" height="20" alt=""></a>
   <a class="cart-link" href="cart.html">סל (<span class="cart-count">0</span>)</a>
 </header>
+
+<nav class="menu" id="menu" aria-label="תפריט ראשי" inert>
+  <ul>
+    <li><a href="index.html">דף הבית</a></li>
+    <li><a href="collection.html" aria-current="page">קולקציה</a></li>
+    <li><a href="about.html">אודות וקשר</a></li>
+    <li><a href="cart.html">הסל</a></li>
+  </ul>
+</nav>
 <main class="range">
   <h1>הקולקציה</h1>
   <!-- קטגוריה חדשה = ul נוסף באותו מבנה -->
@@ -43,5 +53,6 @@
 <script>
 try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
 </script>
+<script src="menu.js?v=14"></script>
 </body>
 </html>
