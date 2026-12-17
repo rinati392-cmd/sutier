@@ -54,7 +54,7 @@
 
   /* פריימים: קודם המנוחה, אחר כך השאר ברקע */
   var frames = {};
-  function src(n) { return STILLS[n] ? 'suits/' + STILLS[n] + '.webp' : 'turn/' + ('00' + n).slice(-3) + '.webp'; }
+  function src(n) { return STILLS[n] ? 'suits/' + STILLS[n] + '.webp?v=2' : 'turn/' + ('00' + n).slice(-3) + '.webp'; }
   function get(n) {
     if (!frames[n]) { var i = new Image(); frames[n] = { img: i, ok: false }; frames[n].p = new Promise(function (ok, no) { i.onload = ok; i.onerror = no; i.src = src(n); }).then(function () { frames[n].ok = true; }, function () {}); }
     return frames[n].p;

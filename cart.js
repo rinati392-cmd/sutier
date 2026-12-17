@@ -20,7 +20,7 @@
     $('.bare').hidden = !!(cart.length || last); goods.hidden = !(cart.length || last); form.hidden = !cart.length;
     list.innerHTML = cart.map(function (i, n) {
       var s = SUITS[i.suit], at = SIZES.indexOf(i.size), url = 'suit.html?suit=' + i.suit;
-      return '<li data-n="' + n + '"><a class="shot" href="' + url + '" tabindex="-1" aria-hidden="true" style="background:' + s[1] + '"><img src="suits/' + i.suit + '.webp" width="630" height="1620" alt=""></a>' +
+      return '<li data-n="' + n + '"><a class="shot" href="' + url + '" tabindex="-1" aria-hidden="true" style="background:' + s[1] + '"><img src="suits/' + i.suit + '.webp?v=2" width="630" height="1620" alt=""></a>' +
         '<div><h2><a href="' + url + '">' + s[0] + '</a></h2>' + step('size', 'מידה', i.size, at > 0, at < SIZES.length - 1) + step('qty', 'כמות', i.qty, i.qty > 1, i.qty < MAX) +
         '<button class="drop" type="button" data-act="drop" aria-label="הסרת ' + s[0] + '">הסרה</button></div></li>';
     }).join('');

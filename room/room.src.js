@@ -33,7 +33,7 @@ function start() {
   const manShadow = shade(.95, .34, 1); man.add(body, manShadow); scene.add(man);
   const pics = {};
   function pic(src) { if (!pics[src]) { const i = new Image(); const o = pics[src] = { i, ok: false }; o.p = new Promise(done => { i.onload = () => { o.ok = true; wake(); done(); }; i.onerror = () => done(); }); i.src = src; } return pics[src]; }
-  const still = k => 'suits/' + k + '.webp', turn = n => 'turn/' + ('00' + n).slice(-3) + '.webp';
+  const still = k => 'suits/' + k + '.webp?v=2', turn = n => 'turn/' + ('00' + n).slice(-3) + '.webp';
   const jump = pw === 420 ? 2 : 1;
   function frame(k, a) {   /* a: 0 חזית, 1 גב */
     const t = SUITS[k][5]; if (!t || a < .004) return pic(still(k));
@@ -52,7 +52,7 @@ function start() {
   const torso = new Vector3(body.position.x + ((371 / 630) - .5) * W, body.position.y + H / 2 - (255 + 320) / 1620 * H, .03);
   const ghost = tex('room/jacket-shadow.webp');
   const racks = KEYS.map((k, i) => {
-    const g = new Group(), arm = new Group(), coat = new Mesh(new PlaneGeometry(JW, JH), flat({ map: tex('room/jacket-' + k + '.webp') })), sh = new Mesh(new PlaneGeometry(JW * 1.2, JH * 1.16), flat({ map: ghost, opacity: .2 }));
+    const g = new Group(), arm = new Group(), coat = new Mesh(new PlaneGeometry(JW, JH), flat({ map: tex('room/jacket-' + k + '.webp?v=2') })), sh = new Mesh(new PlaneGeometry(JW * 1.2, JH * 1.16), flat({ map: ghost, opacity: .2 }));
     const hook = new Mesh(new TorusGeometry(.028, .0045, 8, 20, Math.PI * 1.3), metal); hook.position.y = -.015; hook.rotation.z = -.5;
     const stem = new Mesh(new CylinderGeometry(.0045, .0045, .07, 6), metal); stem.position.y = -.075;
     const woodL = new Mesh(new BoxGeometry(.2, .02, .02), black), woodR = woodL.clone(); woodL.position.set(-.092, -.145, -.01); woodL.rotation.z = .38; woodR.position.set(.092, -.145, -.01); woodR.rotation.z = -.38;
