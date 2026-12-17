@@ -398,3 +398,7 @@ html.scrolled .mark{opacity:0;visibility:hidden;translate:-50% -85%;transition:o
   .hero .cta{max-width:270px;padding:0 16px}
   .on .say .want{min-height:50px}
 }
+
+/* בגלילה הסמל מתחלף בלוגו המלא, כך שתמיד יש לוגו בהדר */
+html:not(.intro) .header:has(.mark) .logo{transition:opacity .3s,translate .45s var(--settle),visibility 0s}
+html:not(.scrolled) .header:has(.mark) .logo{opacity:0;visibility:hidden;translate:0 35%;transition:opacity .25s,translate .35s var(--settle),visibility 0s .3s}
