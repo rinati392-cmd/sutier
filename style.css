@@ -402,8 +402,8 @@ html.scrolled .mark{opacity:0;visibility:hidden;translate:-50% -85%;transition:o
 html:not(.intro) .header:has(.mark) .logo{transition:opacity .3s,translate .45s var(--settle),visibility 0s}
 html:not(.scrolled) .header:has(.mark) .logo{opacity:0;visibility:hidden;translate:0 35%;transition:opacity .25s,translate .35s var(--settle),visibility 0s .3s}
 
-/* המשפט: ממש מעל הראש של הדוגמן, וזז איתו */
-.promise{inset:auto auto calc(50% + (var(--man)*2.8415 - var(--man-bottom))*var(--u) + 16px) calc(50% + (var(--man-x) + .4)*var(--u));width:max-content;max-width:calc(100vw - 2*var(--edge));text-align:center;translate:-50% calc(var(--q,0)*-2.6*var(--u))}
+/* המשפט: מעל הראש של הדוגמן, באמצע המסך (הדוגמן עצמו מעט ימינה). */
+.promise{inset:auto auto calc(50% + (var(--man)*2.8415 - var(--man-bottom))*var(--u) + 16px) 50%;width:max-content;max-width:calc(100vw - 2*var(--edge));text-align:center;translate:-50% calc(var(--q,0)*-2.6*var(--u))}
 /* ההוראה בכתב יד. נכתבת פעם אחת, אחרי הפתיחה */
 .hint{position:absolute;left:8px;bottom:calc(100% + 2px);width:132px;color:var(--accent);pointer-events:none}
 .hint svg{display:block;overflow:visible}.hint-text{width:100%;fill:currentColor}
