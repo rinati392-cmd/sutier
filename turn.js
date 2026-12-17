@@ -18,8 +18,7 @@
     for (var i = 0; i < LAST; i += step) list.push(i);
     loading = Promise.all(list.map(function (n) {
       var img = frames[n] = new Image();
-      img.src = 'turn/' + ('00' + n).slice(-3) + '.webp';
-      return img.decode();
+      return new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = 'turn/' + ('00' + n).slice(-3) + '.webp'; });   /* onload ולא decode: באייפון decode נכשל כשיש הרבה תמונות */
     }));
     loading.catch(function () { loading = null; });
     return loading;

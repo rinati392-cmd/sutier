@@ -3,7 +3,7 @@
   var c = document.querySelector('.turner canvas'), box = c.parentNode, x = c.getContext('2d'), contact = document.querySelector('.hello');
   var BACK = 47, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 900px)');
   var step = narrow.matches ? 2 : 1, frames = {}, head = calm ? 0 : BACK, busy = false;
-  function load(n) { var i = frames[n] = new Image(); i.src = 'turn/' + ('00' + n).slice(-3) + '.webp'; return i.decode().then(function () { i.ok = true; go(); }, function () {}); }
+  function load(n) { var i = frames[n] = new Image(); return new Promise(function (ok, no) { i.onload = ok; i.onerror = no; i.src = 'turn/' + ('00' + n).slice(-3) + '.webp'; }).then(function () { i.ok = true; go(); }, function () {}); }
   function draw() {
     var n = Math.round(head), best = -1;
     for (var k in frames) if (frames[k].ok && (best < 0 || Math.abs(k - n) < Math.abs(best - n))) best = +k;

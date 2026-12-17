@@ -23,10 +23,16 @@ function start() {
   const H = 1.94, W = H * 630 / 1620, pw = innerWidth < 700 ? 420 : 630, ph = pw * 1620 / 630;
   const sheet = document.createElement('canvas'); sheet.width = pw; sheet.height = ph; const sx = sheet.getContext('2d', { willReadFrequently: false });
   const skin = new CanvasTexture(sheet); skin.colorSpace = SRGBColorSpace; skin.minFilter = LinearFilter; skin.generateMipmaps = false;
-  const man = new Group(), body = new Mesh(new PlaneGeometry(W, H), flat({ map: skin })); body.position.set(-.069 * W, H / 2 - .024, 0); body.renderOrder = 20;
+  const man = new Group(), body = new Mesh(new PlaneGeometry(W, H, 79, 202), flat({ map: skin })); body.position.set(-.069 * W, H / 2 - .024, 0); body.renderOrder = 20;
+  /* תבליט: נפח עדין לגוף, לחליפות שאין להן עדיין סרטון סיבוב */
+  const bump = new Image(); bump.onload = () => {
+    const c = document.createElement('canvas'); c.width = 158; c.height = 405; const x = c.getContext('2d'); x.drawImage(bump, 0, 0); const d = x.getImageData(0, 0, 158, 405).data, g = body.geometry.attributes, p = g.position, uv = g.uv;
+    for (let i = 0; i < p.count; i++) { const u = Math.min(157, uv.getX(i) * 158 | 0), v = Math.min(404, (1 - uv.getY(i)) * 405 | 0); p.setZ(i, d[(v * 158 + u) * 4] / 255 * .13); }
+    p.needsUpdate = true; body.geometry.computeBoundingSphere(); wake();
+  }; bump.src = 'room/depth.png';
   const manShadow = shade(.95, .34, 1); man.add(body, manShadow); scene.add(man);
   const pics = {};
-  function pic(src) { if (!pics[src]) { const i = new Image(); i.src = src; pics[src] = { i, ok: false, p: i.decode().then(() => { pics[src].ok = true; wake(); }, () => {}) }; } return pics[src]; }
+  function pic(src) { if (!pics[src]) { const i = new Image(); const o = pics[src] = { i, ok: false }; o.p = new Promise(done => { i.onload = () => { o.ok = true; wake(); done(); }; i.onerror = () => done(); }); i.src = src; } return pics[src]; }
   const still = k => 'suits/' + k + '.webp', turn = n => 'turn/' + ('00' + n).slice(-3) + '.webp';
   const jump = pw === 420 ? 2 : 1;
   function frame(k, a) {   /* a: 0 חזית, 1 גב */
@@ -61,7 +67,7 @@ function start() {
   /* ---------- מצב ---------- */
   let cur = 'black', angle = 0, aim = 0, spin = 0, wiggle = 0, wallNow = '#ededed', busy = false, drag = null, hover = null, idle = 0, touched = false;
   let zoom = 0, zoomTo = 0, zx = 0, zy = 1.4, mx = 0, my = 0, pmx = 0, pmy = 0, tall = false, base = {}, mix01 = 1, prev = null, drawn = '';
-  let scale = 1;
+  let scale = 1, side = 1;
   function layout() {
     const w = room.clientWidth, h = room.clientHeight; tall = w / h < .95 || w < 900 && h > w;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); cam.aspect = w / h;
@@ -147,8 +153,8 @@ function start() {
       drag.over = Math.abs(q.x - torso.x) < .42 && q.y > .2 && q.y < 2.05; drag.fly.scale.setScalar(mix(drag.fly.scale.x, drag.over ? 1.03 : Math.max(scale, .92), .25));
     } else {
       const turnIt = dx / Math.min(innerWidth, 900) * 2.3;
-      if (SUITS[cur][5]) { let n = angle + turnIt; if (n < 0 || n > 1) { wiggle = clamp(wiggle + turnIt * .25, -.16, .16); n = clamp(n); } angle = aim = n; spin = turnIt; }
-      else wiggle = clamp(wiggle + turnIt * .3, -.2, .2);
+      if (SUITS[cur][5]) { if (angle < .01 && Math.abs(turnIt) > .0005) side = Math.sign(turnIt); angle = aim = clamp(angle + turnIt * side); spin = turnIt * side; }   /* משני הכיוונים מגיעים לגב */
+      else wiggle += (clamp(wiggle + turnIt * 1.1, -.24, .24) - wiggle) * .7;   /* עד 14 מעלות: מעבר לזה הפנים מתעוותות */
       if (zoom > .5) zy = clamp(zy + dy / innerHeight * base.high * .5, .35, 1.75);
       touched = true;
     }
@@ -180,11 +186,11 @@ function start() {
     const dt = Math.min(.033, (now - last) / 1000 || .016); last = now; let live = false;
     for (let i = jobs.length; i--;) if (jobs[i](now)) jobs.splice(i, 1); live = jobs.length > 0;
     if (!drag && Math.abs(spin) > .0006) { angle = clamp(angle + spin); spin *= .93; live = true; }
-    if (!(drag && !drag.rack)) { wiggle *= .88; if (Math.abs(wiggle) > .001) live = true; }
+    if (!(drag && !drag.rack)) { wiggle *= .9; if (Math.abs(wiggle) > .001) live = true; }
     racks.forEach(r => { r.out += (r.want - r.out) * .16; r.v += (-38 * r.swing - 2.1 * r.v) * dt; r.swing += r.v * dt; if (Math.abs(r.v) + Math.abs(r.swing) > .003 || Math.abs(r.want - r.out) > .004) live = true; r.arm.rotation.z = r.swing * .32; r.arm.position.z = r.out * .16; const lift = r.out > .5 ? 14 : 0; r.sh.renderOrder = (r.order + lift) * 2 - 14; r.coat.renderOrder = (r.order + lift) * 2 - 13; r.wood.forEach(m => { m.renderOrder = -13 + r.order; }); });
     const e = calm ? 1 : .09; zoom += (zoomTo - zoom) * e; if (Math.abs(zoomTo - zoom) > .002) live = true; room.classList.toggle('near', zoomTo > 0);
     if (!calm) { mx += (pmx - mx) * .07; my += (pmy - my) * .07; if (Math.abs(pmx - mx) + Math.abs(pmy - my) > .003) live = true; }
-    body.rotation.y = wiggle; room.style.setProperty('--mx', (-mx).toFixed(3));
+    body.scale.z = SUITS[cur][5] && mix01 === 1 ? .001 : 1; body.rotation.y = wiggle; room.style.setProperty('--mx', (-mx).toFixed(3));
     const z = ease(clamp(zoom)), d = mix(base.d, base.d * (tall ? .36 : .46), z);
     cam.position.set(mix(base.x + mx * .09, zx, z), mix(base.y - my * .03 + .05, zy, z), d); cam.lookAt(mix(base.x, zx, z), mix(base.y, zy, z), 0);
     cam.updateProjectionMatrix(); paint(); renderer.render(scene, cam);
@@ -192,6 +198,8 @@ function start() {
   }
   rackOf('black').coat.visible = rackOf('black').sh.visible = false;
   new ResizeObserver(layout).observe(room); layout(); pic(still('black')).p.then(() => { warm('black'); tell(); });
+  /* פעם אחת בכניסה הוא מסתובב לבד עד הצד וחוזר */
+  if (!calm) Promise.all([pic(still('black')).p, pic(turn(24)).p]).then(() => setTimeout(() => { if (!touched && !drag && !busy) run(2600, t => { if (!touched && !drag && cur === 'black') angle = .52 * Math.sin(Math.PI * ease(t)); }); }, 900));
   /* רמז בתוך העולם: חליפה אחת מתנדנדת עד שנוגעים */
   if (!calm) { let n = 0; const t = setInterval(() => { if (touched || n++ > 5) return clearInterval(t); const r = racks[[1, 0, 3][n % 3]]; r.v += 1.5; wake(); }, 2600); }
   new IntersectionObserver(x => { if (!x[0].isIntersecting && zoomTo) { zoomTo = 0; wake(); } }).observe(room);
