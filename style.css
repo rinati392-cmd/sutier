@@ -158,7 +158,7 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
   .intro.open .stage{translate:none;transition:transform 1s var(--open),translate 1s var(--open)}
   .tape-value{inset-block-start:6px}
   .suits{inset-block:calc(var(--top) + 12px) auto}
-  .promise{inset-block:calc(var(--top) + 14px) auto}
+
   .hero .cta{inset-inline:var(--edge);margin-inline:auto;max-width:360px;padding:0 20px}
 }
 @media (orientation:landscape) and (max-height:520px){
@@ -378,7 +378,6 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 }
 .cut:has(.up) img:not(.up){visibility:hidden;transition:visibility 0s .5s}
 .goods li h2{margin-bottom:14px}
-@media (orientation:portrait){.promise{max-width:calc(100% - 2*var(--edge) - 104px)}}
 
 /* הסמל באמצע ההדר, בדף הבית. נעלם בגלילה */
 .mark{position:absolute;left:50%;top:50%;width:38px;height:38px;translate:-50% -50%}
@@ -394,8 +393,6 @@ html.scrolled .mark{opacity:0;visibility:hidden;translate:-50% -85%;transition:o
 .cta,.want{min-height:50px;padding:0 26px;font-size:var(--t4);font-weight:500;letter-spacing:.005em}
 .pay .want{min-height:54px;font-size:var(--t4)}
 @media (orientation:portrait){
-  /* המשפט והדוגמיות משני צידי הדוגמן, מתחת ללוגו */
-  .promise{inset-block:calc(50% + 4.5*var(--u)) auto;inset-inline:auto;right:var(--edge);left:calc(50% + 19*var(--u));max-width:none}
   .hero .suits{inset-block:calc(50% + 4.5*var(--u) - 5px) auto;inset-inline:auto;left:calc(var(--edge) - 9px)}
   .hero .cta{max-width:270px;padding:0 16px}
   .on .say .want{min-height:50px}
@@ -404,3 +401,18 @@ html.scrolled .mark{opacity:0;visibility:hidden;translate:-50% -85%;transition:o
 /* בגלילה הסמל מתחלף בלוגו המלא, כך שתמיד יש לוגו בהדר */
 html:not(.intro) .header:has(.mark) .logo{transition:opacity .3s,translate .45s var(--settle),visibility 0s}
 html:not(.scrolled) .header:has(.mark) .logo{opacity:0;visibility:hidden;translate:0 35%;transition:opacity .25s,translate .35s var(--settle),visibility 0s .3s}
+
+/* המשפט: ממש מעל הראש של הדוגמן, וזז איתו */
+.promise{inset:auto auto calc(50% + (var(--man)*2.8415 - var(--man-bottom))*var(--u) + 16px) calc(50% + (var(--man-x) + .4)*var(--u));width:max-content;max-width:calc(100vw - 2*var(--edge));text-align:center;translate:-50% calc(var(--q,0)*-2.6*var(--u))}
+/* ההוראה בכתב יד. נכתבת פעם אחת, אחרי הפתיחה */
+.hint{position:absolute;left:8px;bottom:calc(100% + 2px);width:132px;color:var(--accent);pointer-events:none}
+.hint svg{display:block;overflow:visible}.hint-text{width:100%;fill:currentColor}
+.hint-arrow{position:absolute;left:8px;bottom:-4px;width:27px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html:not(.intro) .hint-text{animation:write 1s .2s ease-out both}html:not(.intro) .hint-arrow{animation:write-down .45s 1.1s ease-out both}
+@keyframes write{from{clip-path:inset(-10% 0 -10% 100%)}to{clip-path:inset(-10% -5%)}}
+@keyframes write-down{from{clip-path:inset(0 0 100%)}to{clip-path:inset(-10%)}}
+@media (orientation:portrait){
+  .hint{bottom:auto;top:calc(100% + 34px);width:clamp(86px,28.5vw,150px)}
+  .hint-arrow{bottom:auto;top:-38px;left:34px;width:25px;transform:scaleY(-1)}
+  .promise{margin-bottom:-4px}
+}
