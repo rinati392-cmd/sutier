@@ -113,3 +113,5 @@
 @media (prefers-reduced-motion:reduce){.product *{animation:none!important;transition:none!important}.round{height:auto}.pin{position:relative}.cards{position:absolute;left:var(--edge);bottom:26px}.cards li{opacity:1;transform:none;position:static;margin-top:10px}.leader{display:none}}
 @media (max-width:380px){.look .figure{left:calc(50% - 100*var(--p))}.buy{grid-template-columns:96px minmax(0,1fr)}.buy-info b{}}
 @media (orientation:portrait),(max-width:760px){.buy-info{display:none}.add{grid-column:1/-1}}
+/* שם החליפה קטן יחד עם הדוגמן, כדי שלא ייגע בפרטים שמתחתיו במסך רחב ונמוך */
+@media (min-width:901px) and (orientation:landscape){.look h1{font-size:min(var(--t1),180*var(--p))}.look h1 span+span{font-size:min(var(--t2),62*var(--p))}}

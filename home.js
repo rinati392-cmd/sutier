@@ -14,7 +14,7 @@
   line.classList.add('on');
   line.style.height = (1 + OPEN + STEP * (suits.length - 1) + .55) * 100 + 'svh';
   rail.innerHTML = suits.map(function (s) {
-    var k = $('.who', s).href.split('suit=')[1], n = $('.who', s).getAttribute('aria-label');
+    var k = $('.who', s).href.match(/suit-([a-z-]+)\.html/)[1], n = $('.who', s).getAttribute('aria-label');
     return '<button type="button" aria-label="' + n + '" title="' + n + '"><i style="background-position:' + -26 * SWATCH.indexOf(k) + 'px 0"></i></button>';
   }).join('');
   var buttons = all('button', rail);
@@ -46,7 +46,7 @@
   function stage(h) {
     var q = clamp((b - .08) / (OPEN - .2)), pos = (b - OPEN) / STEP, top = 64, cur = 0, y = -1;
     hold.style.setProperty('--q', (q * q * (3 - 2 * q)).toFixed(4));
-    line.classList.toggle('lit', q > .72);
+    line.classList.toggle('lit', q > .82);
     var full = 0;
     suits.forEach(function (s, i) {
       var p = i ? clamp((pos - (i - 1) - REST) / (1 - REST)) : 1;

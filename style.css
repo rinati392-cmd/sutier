@@ -420,3 +420,8 @@ html:not(.intro) .hint-text{animation:write 1s .2s ease-out both}html:not(.intro
 .papers .err{font-size:var(--t5)}.stampd{padding-top:18px}
 .biz{margin-top:14px;font-size:var(--t4)}.biz div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;padding:11px 0;border-bottom:1px solid #10101040}.biz dd{font-weight:600}
 bdi{white-space:nowrap}
+/* שם החליפה בבמה תמיד נגמר מעל השורה "שני כפתורים", גם במסך רחב ונמוך */
+@media (min-width:901px) and (orientation:landscape){
+  .on .say h3{--fit:calc((100svh - var(--top) - 64px)*.3769 - 45px);font-size:min(var(--t1),var(--fit)*.78)}
+  .on .say h3 span+span{font-size:min(var(--t2),var(--fit)*.28)}
+}
