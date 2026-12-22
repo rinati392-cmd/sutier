@@ -196,7 +196,7 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 .suits-all,.marks{list-style:none}
 .suits-all{display:flex;gap:2vw;overflow-x:auto;padding:30px var(--edge) 60px}
 .suit{flex:1 0 170px;text-align:center}.suit img{display:block;width:100%;height:auto}
-.suit h3{font-size:var(--t3);font-weight:600}.line:not(.on) :is(.marks,.frame,.scan,.rail,.want){display:none}
+.suit h3{font-size:var(--t3);font-weight:600}.line:not(.on) :is(.marks,.scan,.rail,.want){display:none}
 .want{display:inline-grid;place-items:center;min-height:58px;padding:0 30px;background:var(--accent);color:var(--shirt);font-size:var(--t4);text-decoration:none;transition:box-shadow .25s}
 .want{transition:background-color .25s}.want:hover{background:var(--ink)}.cta:active,.want:active,.add:active{translate:0 2px}
 
@@ -224,11 +224,6 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 .marks .r::before{right:calc(100% + 12px);transform-origin:right}.marks .r::after{right:calc(100% + 7px + var(--w,0px))}
 .lit .cur .marks li{opacity:1}.lit .cur .marks li::before,.lit .cur .marks li::after{transform:none}
 .lit .cur .marks li:nth-child(2)::before{transition-delay:.08s}.lit .cur .marks li:nth-child(3)::before{transition-delay:.16s}.lit .cur .marks li:nth-child(4)::before{transition-delay:.24s}
-.frame{position:absolute;z-index:8;pointer-events:none;left:calc(var(--fl) + var(--fw)*.08);top:calc(var(--ft) - 4px);width:calc(var(--fw)*.98);height:calc(var(--fh) + 8px)}
-.frame i{position:absolute;width:24px;height:24px;border:solid var(--ink);border-width:0;opacity:0;transition:transform .7s var(--settle),opacity .3s}
-.frame i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px;transform:translate(-90px,40px)}.frame i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0;transform:translate(90px,40px)}
-.frame i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px;transform:translate(-90px,-40px)}.frame i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0;transform:translate(90px,-40px)}
-.lit .frame i{opacity:1;transform:none}
 .scan{position:absolute;z-index:9;inset:0 0 auto;height:2px;background:var(--ink);visibility:hidden;pointer-events:none}
 .rail{position:absolute;z-index:10;left:calc(var(--edge) - 4px);bottom:34px;display:flex;gap:4px;direction:rtl;opacity:0;visibility:hidden;transition:opacity .4s}
 .lit .rail{opacity:1;visibility:visible}
