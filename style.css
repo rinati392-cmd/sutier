@@ -419,3 +419,9 @@ html:not(.intro) .hint-text{animation:write 1s .2s ease-out both}html:not(.intro
   .hint-arrow{bottom:auto;top:-38px;left:34px;width:25px;transform:scaleY(-1)}
   .promise{margin-bottom:-4px}
 }
+/* טופס ביטול ופרטי העסק בעמוד השירות */
+.undo-form{display:grid;gap:18px;max-width:520px;margin:26px 0 28px}.papers .undo-form p{margin:0}
+.undo-form .want{min-height:54px;border:0;font-family:inherit;cursor:pointer}
+.papers .err{font-size:var(--t5)}.stampd{padding-top:18px}
+.biz{margin-top:14px;font-size:var(--t4)}.biz div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;padding:11px 0;border-bottom:1px solid #10101040}.biz dd{font-weight:600}
+bdi{white-space:nowrap}

@@ -200,8 +200,8 @@ function start() {
   new ResizeObserver(layout).observe(room); layout(); pic(still('black')).p.then(() => { warm('black'); tell(); });
   /* פעם אחת בכניסה הוא מסתובב לבד עד הצד וחוזר */
   if (!calm) Promise.all([pic(still('black')).p, pic(turn(24)).p]).then(() => setTimeout(() => { if (!touched && !drag && !busy) run(2600, t => { if (!touched && !drag && cur === 'black') angle = .52 * Math.sin(Math.PI * ease(t)); }); }, 900));
-  /* רמז בתוך העולם: חליפה אחת מתנדנדת עד שנוגעים */
-  if (!calm) { let n = 0; const t = setInterval(() => { if (touched || n++ > 5) return clearInterval(t); const r = racks[[1, 0, 3][n % 3]]; r.v += 1.5; wake(); }, 2600); }
+  /* רמז בתוך העולם: חליפה אחת מתנדנדת פעם אחת, כדי שהתנועה תיגמר תוך 5 שניות (נגישות) */
+  if (!calm) { setTimeout(() => { if (touched) return; racks[0].v += 1.5; wake(); }, 1600); }
   new IntersectionObserver(x => { if (!x[0].isIntersecting && zoomTo) { zoomTo = 0; wake(); } }).observe(room);
   window.__room = { wear, get s() { return { cur, angle, zoom, busy, on }; } };
 }
