@@ -46,7 +46,7 @@
   var STILLS = { 200: 'black-vest', 201: 'brown', 202: 'blue', 203: 'sky', 204: 'beige' };
   var KEYS = ['black', 'black-vest', 'brown', 'blue', 'grey', 'sky', 'beige'];
   var key = new URLSearchParams(location.search).get('suit');
-  if (!SUITS[key]) key = 'black';
+  if (!SUITS.hasOwnProperty(key)) key = 'black';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = matchMedia('(orientation: portrait), (max-width: 760px)');
   var step = matchMedia('(max-width: 760px)').matches ? 2 : 1;
@@ -56,7 +56,7 @@
   var frames = {};
   function src(n) { return STILLS[n] ? 'suits/' + STILLS[n] + '.webp?v=2' : 'turn/' + ('00' + n).slice(-3) + '.webp'; }
   function get(n) {
-    if (!frames[n]) { var i = new Image(); frames[n] = { img: i, ok: false }; frames[n].p = new Promise(function (ok, no) { i.onload = ok; i.onerror = no; i.src = src(n); }).then(function () { frames[n].ok = true; }, function () {}); }
+    if (!frames[n]) { var i = new Image(); frames[n] = { img: i, ok: false }; frames[n].p = new Promise(function (ok, no) { i.onload = ok; i.onerror = no; i.src = src(n); }).then(function () { frames[n].ok = true; }, function () { frames[n].bad = true; }); }
     return frames[n].p;
   }
   function paint(canvas, n) {
@@ -113,24 +113,33 @@
         requestAnimationFrame(function mix(now) {
           var q = Math.max(0, Math.min(1, (now - t0) / 420));
           c.globalAlpha = 1; c.clearRect(0, 0, W, H); c.globalAlpha = 1 - q * q; c.drawImage(from, 0, 0, W, H); c.globalAlpha = 1 - (1 - q) * (1 - q); c.drawImage(frames[to].img, 0, 0, W, H); c.globalAlpha = 1;
-          if (q < 1) requestAnimationFrame(mix); else { lookC._n = -1; land(); if (SUITS[key].turn) Promise.all(all()).then(scroll); }
+          if (q < 1) requestAnimationFrame(mix); else { lookC._n = -1; land(); }
         });
       });
       return;
     }
-    Promise.all(all()).then(function () {
-      var last = performance.now();
-      requestAnimationFrame(function tick(now) {
-        var d = Math.min(now - last, 60) / 1000 * 46; last = now;
-        head = to > head ? Math.min(to, head + d) : Math.max(to, head - d);
-        paint(lookC, Math.round(head));
-        if (head !== to) requestAnimationFrame(tick); else land();
-      });
+    all(); get(to);
+    var last = performance.now(), up = to > head;
+    requestAnimationFrame(function tick(now) {
+      var d = Math.min(now - last, 60) / 1000 * 46, n = up ? Math.min(to, head + d) : Math.max(to, head - d); last = now;
+      if (ready(n, up)) { head = n; paint(lookC, Math.round(head)); }   /* הפריים הבא עוד בדרך? מחכים לו */
+      if (head !== to) requestAnimationFrame(tick); else land();
     });
+  }
+  function ready(n, up) {
+    var k = up ? Math.ceil(n / step) * step : Math.floor(n / step) * step; if (k >= 107) k = 107;
+    return !frames[k] || frames[k].ok || frames[k].bad;
   }
   $('.suits').innerHTML = KEYS.map(function (k, i) { return '<button type="button" aria-label="' + SUITS[k].name + '" title="' + SUITS[k].name + '" style="background-position:' + (9 - i * 26) + 'px 9px;background-origin:border-box"></button>'; }).join('');
   $$('.suits button').forEach(function (b, i) { b.onclick = function () { wear(KEYS[i]); }; });
-  function all() { var a = [get(107)]; for (var i = 0; i < 107; i += step) a.push(get(i)); return a; }
+  /* פריימי הסיבוב נטענים רק כשמתקרבים אליהם, או כשעומדים להחליף חליפה. קודם הקרובים */
+  function all() {
+    var a = [107]; for (var i = 0; i < 107; i += step) a.push(i);
+    return a.sort(function (x, y) { return Math.abs(x - head) - Math.abs(y - head); }).map(function (n) { return get(n).then(later); });
+  }
+  function later() { if (!queued) { queued = true; requestAnimationFrame(scroll); } }
+  var asked = false;
+  addEventListener('scroll', function () { if (!asked && !calm && SUITS[key].turn && scrollY > 10) { asked = true; all(); } }, { passive: true });
 
   /* מכל צד: הגלילה מסובבת, וכרטיס אחד בכל פעם */
   var active = -1, queued = false, line = $('.leader line'), dot = $('.leader rect');
@@ -153,7 +162,7 @@
     $('.leader').style.opacity = still ? 1 : 0;
   }
   $('.leader').style.transition = 'opacity .25s';
-  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(scroll); } }, { passive: true });
+  addEventListener('scroll', later, { passive: true });
   addEventListener('resize', function () { place(); scroll(); });
 
   /* מידה וסל. הסל נשמר בדפדפן של הגולש */
@@ -165,12 +174,16 @@
   $$('.sizes-row button').forEach(function (b) {
     b.onclick = function () { size = +b.textContent; sizes.classList.remove('ask'); said.classList.remove('on'); $$('.sizes-row button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); };
   });
+  var lastAdd = 0;
   $('.add').onclick = function () {
-    if (!size) { sizes.classList.remove('ask'); void sizes.offsetWidth; sizes.classList.add('ask'); say('קודם בוחרים מידה <a href="size-guide.html">איך מודדים?</a>'); return; }
+    if (Date.now() - lastAdd < 500) return;   /* לחיצה כפולה מוסיפה חליפה אחת */
+    if (!size) { sizes.classList.remove('ask'); void sizes.offsetWidth; sizes.classList.add('ask'); say('קודם בוחרים מידה <a href="size-guide.html?suit=' + key + '">איך מודדים?</a>'); return; }
     var cart = read(), same = cart.filter(function (i) { return i.suit === key && i.size === size; })[0];
-    if (same) same.qty++; else cart.push({ suit: key, size: size, qty: 1 });
+    if (same && same.qty >= 9) { say('אפשר להזמין עד 9 חליפות מכל מידה <a href="cart.html">לסל</a>'); return; }
+    lastAdd = Date.now();
+    if (same) same.qty++; else cart.push(same = { suit: key, size: size, qty: 1 });
     try { localStorage.setItem('sutier-cart', JSON.stringify(cart)); } catch (e) {}
-    count(); say(SUITS[key].name + ', מידה ' + size + ', בסל <a href="cart.html">לסל</a>');
+    count(); say(SUITS[key].name + ', מידה ' + size + ', ' + (same.qty > 1 ? same.qty + ' יחידות בסל' : 'בסל') + ' <a href="cart.html">לסל</a>');
   };
   addEventListener('pageshow', count);
 
@@ -178,7 +191,6 @@
   get(head).then(function () {
     paint(lookC, head); if (SUITS[key].turn) paint(roundC, head);
     setTimeout(function () { place(); look.classList.add('ready'); }, calm ? 0 : 1050);
-    if (SUITS[key].turn) Promise.all(all()).then(scroll);
   });
   if (document.fonts) document.fonts.ready.then(function () { place(); scroll(); });
 })();

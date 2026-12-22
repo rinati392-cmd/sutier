@@ -1,5 +1,5 @@
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2?v=2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-opsz-italic.woff2?v=2) format("woff2")}
 @font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(fonts/google-sans-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(fonts/google-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2011-206F,U+2122}
 :root{
@@ -22,6 +22,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--studio)}
+.skip{position:fixed;z-index:60;inset:0 0 auto auto;padding:14px 22px;background:var(--ink);color:var(--shirt);transform:translateY(-110%)}
+.skip:focus{transform:none}
+[id=main]:focus{outline:none}
 body{font-family:"Google Sans",Arial,sans-serif;font-size:var(--t4);line-height:1.25;color:var(--ink);-webkit-font-smoothing:antialiased}
 button,a{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
@@ -211,7 +214,7 @@ body:has(.loader) .header{animation:none}   /* בדף הבית הטעינה הא
 .on .say h3{top:calc(var(--top) + 34px);font-weight:700;font-size:var(--t1);line-height:.86;letter-spacing:-.045em}.on .say h3 span{display:block}
 .on .say p{bottom:112px;font-size:var(--t4)}
 .on .say h3 span+span{font-size:var(--t2);line-height:1;letter-spacing:-.03em}
-.on .suit:first-child .say{opacity:0}.on.lit .suit:first-child .say{opacity:1}
+.on .suit:first-child .say{opacity:0}.on.lit .suit:first-child .say,.on .suit:first-child .say:focus-within{opacity:1}
 .marks li{position:absolute;width:max-content;max-width:17vw;transform:translateY(-50%);opacity:0;transition:opacity .35s}
 .marks b{display:block;font-weight:600;font-size:var(--t3);line-height:1.15}.marks span{font-size:var(--t5);color:#4c4c4c}
 .marks .l{left:var(--edge);text-align:left}.marks .r{right:var(--edge)}

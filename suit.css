@@ -1,7 +1,5 @@
 /* עמוד מוצר. כל המידות של המסך הראשון נגזרות מ-p: פיקסל אחד בשרטוט של 1440 על 900 */
 .product{--p:min(100vw/1440,100svh/900);--bar:calc(max(96px,112*var(--p)));background:var(--wall);padding-bottom:var(--bar)}
-.skip{position:fixed;z-index:60;inset:0 0 auto auto;padding:14px 22px;background:var(--ink);color:var(--shirt);transform:translateY(-110%)}
-.skip:focus{transform:none}
 .figure{position:absolute}.figure canvas{display:block;width:100%;height:auto}
 
 /* 1 */

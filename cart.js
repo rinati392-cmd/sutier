@@ -9,7 +9,7 @@
   var goods = $('.goods'), list = $('.goods ul'), undo = $('.undo'), form = $('.pay'), done = $('.done'), cart = read(), last = null;
 
   function read() {
-    try { return (JSON.parse(localStorage.getItem('sutier-cart')) || []).filter(function (i) { return SUITS[i.suit] && SIZES.indexOf(i.size) > -1 && i.qty > 0; }); } catch (e) { return []; }
+    try { return (JSON.parse(localStorage.getItem('sutier-cart')) || []).filter(function (i) { return SUITS.hasOwnProperty(i.suit) && SIZES.indexOf(i.size) > -1 && i.qty > 0; }); } catch (e) { return []; }
   }
   function save() { try { localStorage.setItem('sutier-cart', JSON.stringify(cart)); } catch (e) {} draw(); }
   function step(act, label, value, less, more) {
