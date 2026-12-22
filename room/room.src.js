@@ -122,7 +122,7 @@ function start() {
   }
   function tell() {
     const s = SUITS[cur]; $('.name b').textContent = s[0]; $('.name span').textContent = s[1]; $('#suit-name').textContent = s[2];
-    $('.parts').textContent = s[4] === 3 ? 'שלושה חלקים: ז׳קט, וסט ומכנסיים' : 'שני חלקים: ז׳קט ומכנסיים'; $('.deal .want').href = 'suit.html?suit=' + cur;
+    $('.parts').textContent = s[4] === 3 ? 'שלושה חלקים: ז׳קט, וסט ומכנסיים' : 'שני חלקים: ז׳קט ומכנסיים'; $('.deal .want').href = 'suit-' + cur + '.html';
     document.querySelectorAll('.pick button').forEach((b, i) => b.setAttribute('aria-pressed', KEYS[i] === cur)); setTimeout(() => room.classList.remove('swap'), 260);
   }
   function hint() { if (touched) $('.how-to').classList.add('off'); }

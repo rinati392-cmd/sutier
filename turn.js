@@ -43,7 +43,7 @@
   function wear(n) {
     if (n === suit) return;
     suit = n;
-    cta.href = 'suit.html?suit=' + NAMES[n];   /* הכפתור מוביל לחליפה שעל הדוגמן */
+    cta.href = 'suit-' + NAMES[n] + '.html';   /* הכפתור מוביל לחליפה שעל הדוגמן */
     buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n); });
     if (calm.matches) { get(n ? LAST : 0).then(function () { if (suit !== n) return; head = n ? LAST : 0; draw(); hero.classList.add('has-turned'); }, function () { delete frames[n ? LAST : 0]; }); return; }
     load();

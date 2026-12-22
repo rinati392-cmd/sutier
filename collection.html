@@ -51,7 +51,7 @@
   <div class="deal">
     <h2 id="suit-name" aria-live="polite">חליפה שחורה</h2>
     <p class="parts">שני חלקים: ז׳קט ומכנסיים</p>
-    <a class="want" href="suit.html?suit=black">אני רוצה את החליפה הזאת</a>
+    <a class="want" href="suit-black.html">אני רוצה את החליפה הזאת</a>
   </div>
   <p class="how-to"><span>גררו חליפה מהקולב אל הדוגמן.</span> <span>סובבו אותו באצבע, ולחצו עליו כדי להתקרב.</span></p>
   <a class="skip-room" href="#all">לכל החליפות</a>
@@ -62,13 +62,13 @@
   <!-- קטגוריה חדשה = ul נוסף באותו מבנה -->
   <ul aria-label="חליפות לגבר">
     <li class="cat"><h2>חליפות לגבר</h2><span>שבע חליפות</span></li>
-    <li><a href="suit.html?suit=black"><span class="shot"><img src="suits/black.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה שחורה" loading="lazy"></span><b>חליפה שחורה</b></a></li>
-    <li><a href="suit.html?suit=black-vest"><span class="shot"><img src="suits/black-vest.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה שחורה עם וסט" loading="lazy"></span><b>שחורה עם וסט</b></a></li>
-    <li><a href="suit.html?suit=brown"><span class="shot"><img src="suits/brown.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה חום כהה" loading="lazy"></span><b>חום כהה</b></a></li>
-    <li><a href="suit.html?suit=blue"><span class="shot"><img src="suits/blue.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה כחול אפור" loading="lazy"></span><b>כחול אפור</b></a></li>
-    <li><a href="suit.html?suit=grey"><span class="shot"><img src="suits/grey.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה אפור פסים" loading="lazy"></span><b>אפור פסים</b></a></li>
-    <li><a href="suit.html?suit=sky"><span class="shot"><img src="suits/sky.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה תכלת עם וסט" loading="lazy"></span><b>תכלת עם וסט</b></a></li>
-    <li><a href="suit.html?suit=beige"><span class="shot"><img src="suits/beige.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה בז׳" loading="lazy"></span><b>בז׳</b></a></li>
+    <li><a href="suit-black.html"><span class="shot"><img src="suits/black.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה שחורה" loading="lazy"></span><b>חליפה שחורה</b></a></li>
+    <li><a href="suit-black-vest.html"><span class="shot"><img src="suits/black-vest.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה שחורה עם וסט" loading="lazy"></span><b>שחורה עם וסט</b></a></li>
+    <li><a href="suit-brown.html"><span class="shot"><img src="suits/brown.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה חום כהה" loading="lazy"></span><b>חום כהה</b></a></li>
+    <li><a href="suit-blue.html"><span class="shot"><img src="suits/blue.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה כחול אפור" loading="lazy"></span><b>כחול אפור</b></a></li>
+    <li><a href="suit-grey.html"><span class="shot"><img src="suits/grey.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה אפור פסים" loading="lazy"></span><b>אפור פסים</b></a></li>
+    <li><a href="suit-sky.html"><span class="shot"><img src="suits/sky.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה תכלת עם וסט" loading="lazy"></span><b>תכלת עם וסט</b></a></li>
+    <li><a href="suit-beige.html"><span class="shot"><img src="suits/beige.webp?v=2" width="630" height="1620" alt="הדוגמן לובש חליפה בז׳" loading="lazy"></span><b>בז׳</b></a></li>
   </ul>
 </div>
 </main>
@@ -84,7 +84,7 @@
 <script>
 try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
 </script>
-<script src="room/room.js?v=7"></script>
+<script src="room/room.js?v=8"></script>
 <script src="menu.js?v=16"></script>
 </body>
 </html>

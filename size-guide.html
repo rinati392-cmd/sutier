@@ -57,7 +57,7 @@
 </footer>
 <script>
 /* חוזרים לחליפה שממנה באו */
-(function () { var k = new URLSearchParams(location.search).get('suit'), a = document.querySelector('.back'); if (/^[a-z-]+$/.test(k || '')) { a.href = 'suit.html?suit=' + k; a.textContent = 'חזרה לחליפה'; } })();
+(function () { var k = new URLSearchParams(location.search).get('suit'), a = document.querySelector('.back'); if (/^(black-vest|black|brown|blue|grey|sky|beige)$/.test(k || '')) { a.href = 'suit-' + k + '.html'; a.textContent = 'חזרה לחליפה'; } })();
 try { document.querySelector('.cart-count').textContent = (JSON.parse(localStorage.getItem('sutier-cart')) || []).reduce(function (n, i) { return n + i.qty; }, 0); } catch (e) {}
 </script>
 <script src="menu.js?v=16"></script>

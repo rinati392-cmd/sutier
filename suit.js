@@ -1,11 +1,11 @@
-/* עמוד מוצר. השורות לשינוי תוכן נמצאות ב-SUITS. הנקודות (x,y) הן פיקסלים בתוך פריים של 420 על 1080 */
+/* עמוד מוצר. אחרי שינוי ב-SUITS או בתבנית tools/suit.template.html מריצים: node tools/build-suits.mjs. השורות לשינוי תוכן נמצאות ב-SUITS. הנקודות (x,y) הן פיקסלים בתוך פריים של 420 על 1080 */
 (function () {
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var SIZES = [46, 48, 50, 52, 54, 56];   /* לדוגמה */
   var SUITS = {
     black: {
-      name: 'חליפה שחורה', lines: ['שחורה', ''], rest: 0, back: 47,
+      name: 'חליפה שחורה', title: 'חליפה שחורה לגבר', lines: ['שחורה', ''], rest: 0, back: 47,
       notes: [
         ['r', 305, 262, 'דש מחודד', 'פתוח עד הכפתור העליון'],
         ['l', 250, 412, 'שני כפתורים', 'רק העליון נסגר'],
@@ -13,7 +13,7 @@
       turn: [[0, 192, 262, 'חזית', 'דש מחודד, שני כפתורים וחולצה לבנה פתוחה.'], [24, 215, 430, 'צד', 'הקו יורד ישר, מהכתף ועד הנעל.'], [47, 243, 440, 'גב', 'תפר אחד במרכז, ושסע בכל צד.']]
     },
     grey: {
-      name: 'אפור פסים', lines: ['אפור', 'פסים'], rest: 107, back: 48,
+      name: 'אפור פסים', title: 'חליפה אפורה עם פסים לגבר', lines: ['אפור', 'פסים'], rest: 107, back: 48,
       notes: [
         ['r', 305, 255, 'דש מחודד', 'פתוח עד הכפתור העליון'],
         ['l', 172, 310, 'פסים דקים', 'בהירים, על אפור כהה'],
@@ -23,29 +23,29 @@
     },
     /* חליפות בלי סיבוב: תמונה אחת מקדימה, מתוך STILLS */
     'black-vest': {
-      name: 'שחורה עם וסט', lines: ['שחורה', 'עם וסט'], rest: 200,
+      name: 'שחורה עם וסט', title: 'חליפה שחורה עם וסט לגבר', lines: ['שחורה', 'עם וסט'], rest: 200,
       notes: [['l', 176, 238, 'ז׳קט פתוח', 'שני כפתורים'], ['r', 300, 520, 'שלושה חלקים', 'ז׳קט, וסט ומכנסיים'], ['l', 252, 407, 'הווסט', 'באותו בד, חמישה כפתורים']]
     },
     'brown': {
-      name: 'חום כהה', lines: ['חום', 'כהה'], rest: 201,
+      name: 'חום כהה', title: 'חליפה חומה כהה לגבר', lines: ['חום', 'כהה'], rest: 201,
       notes: [['l', 176, 238, 'דש מחודד', 'פתוח עד הכפתור העליון'], ['r', 300, 520, 'שני חלקים', 'ז׳קט ומכנסיים'], ['l', 257, 416, 'שני כפתורים', 'רק העליון נסגר']]
     },
     'blue': {
-      name: 'כחול אפור', lines: ['כחול', 'אפור'], rest: 202,
+      name: 'כחול אפור', title: 'חליפה בכחול אפור לגבר', lines: ['כחול', 'אפור'], rest: 202,
       notes: [['l', 176, 238, 'דש מחודד', 'פתוח עד הכפתור העליון'], ['r', 300, 520, 'שני חלקים', 'ז׳קט ומכנסיים'], ['l', 257, 416, 'שני כפתורים', 'רק העליון נסגר']]
     },
     'sky': {
-      name: 'תכלת עם וסט', lines: ['תכלת', 'עם וסט'], rest: 203,
+      name: 'תכלת עם וסט', title: 'חליפת תכלת עם וסט לגבר', lines: ['תכלת', 'עם וסט'], rest: 203,
       notes: [['l', 176, 238, 'ז׳קט פתוח', 'שני כפתורים'], ['r', 300, 520, 'שלושה חלקים', 'ז׳קט, וסט ומכנסיים'], ['l', 252, 407, 'הווסט', 'באותו בד, חמישה כפתורים']]
     },
     'beige': {
-      name: 'חליפה בז׳', lines: ['בז׳', ''], rest: 204,
+      name: 'חליפה בז׳', title: 'חליפה בצבע בז׳ לגבר', lines: ['בז׳', ''], rest: 204,
       notes: [['l', 176, 238, 'דש מחודד', 'פתוח עד הכפתור העליון'], ['r', 300, 520, 'שני חלקים', 'ז׳קט ומכנסיים'], ['l', 257, 416, 'שני כפתורים', 'רק העליון נסגר']]
     }
   };
   var STILLS = { 200: 'black-vest', 201: 'brown', 202: 'blue', 203: 'sky', 204: 'beige' };
   var KEYS = ['black', 'black-vest', 'brown', 'blue', 'grey', 'sky', 'beige'];
-  var key = new URLSearchParams(location.search).get('suit');
+  var key = document.body.getAttribute('data-suit');
   if (!SUITS.hasOwnProperty(key)) key = 'black';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = matchMedia('(orientation: portrait), (max-width: 760px)');
@@ -72,7 +72,7 @@
 
   function fill() {
     var s = SUITS[key];
-    document.title = s.name + ' | SUTIER';
+    document.title = s.title + ' | SUTIER';
     $$('h1 span').forEach(function (el, i) { el.textContent = s.lines[i]; });
     $('.buy-name').textContent = s.name;
     lookC.setAttribute('aria-label', 'דוגמן לובש ' + s.name + ' של SUTIER');
@@ -81,7 +81,7 @@
     round.hidden = !s.turn;
     cards.innerHTML = (s.turn || []).map(function (t) { return '<li><b>' + t[3] + '</b><span>' + t[4] + '</span></li>'; }).join('');
     var o = KEYS[(KEYS.indexOf(key) + 1) % KEYS.length];
-    $('.other').href = 'suit.html?suit=' + o;
+    $('.other').href = 'suit-' + o + '.html';
     $('.other b').textContent = SUITS[o].name;
     $('.other img').src = src(SUITS[o].rest);
     place(); active = -1; scroll();
@@ -102,7 +102,7 @@
   function wear(next) {
     if (next === key || spinning) return;
     var to = SUITS[next].rest; look.classList.remove('ready');
-    history.replaceState(null, '', '?suit=' + next);
+    history.replaceState(null, '', 'suit-' + next + '.html');
     function land() { key = next; head = to; paint(lookC, head); fill(); requestAnimationFrame(function () { look.classList.add('ready'); }); spinning = false; }
     if (calm) { get(to).then(land); return; }
     spinning = true;
